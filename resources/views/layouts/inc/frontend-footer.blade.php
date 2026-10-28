@@ -7,7 +7,7 @@
                         @php
                         $setting = App\Models\Settings::find(1);
                         @endphp
-                        <a class="navbar-brand" href="{{ url('/') }}"><img src="{{ $setting->logo }}" class="img-logo"
+                        <a class="navbar-brand" href="{{ url('/') }}"><img src="{{ $setting->logo }}"  class="img-logo"
                                 alt="BriskBrain Technologies Logo"></a>
                         <div class="connect-outer">
                             <h4>Contact Info</h4>
@@ -101,7 +101,7 @@
         </div>
     </div>
     <div class="bottom">
-        <div class="container">Copyright © Briskbrain Technologies - All rights reserved</div>
+        <div class="container">© {{ date('Y') }} Briskbrain Technologies - All Rights Reserved.</div>
     </div>
 </footer>
 <a href="#" class="scroll-top" aria-label="Scroll to top"><i class="fa fa-angle-up" aria-hidden="true"></i></a>

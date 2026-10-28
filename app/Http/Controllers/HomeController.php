@@ -32,6 +32,15 @@ class HomeController extends Controller
         return view('home', compact('resentpost'));
     }
 
+    public function optimizeLive()
+    {
+        // Execute caching commands
+        \Illuminate\Support\Facades\Artisan::call('config:cache');
+        \Illuminate\Support\Facades\Artisan::call('route:cache');
+        \Illuminate\Support\Facades\Artisan::call('view:cache');
+
+        return '✅ Website optimized! Config, routes, and views are now cached for performance.';
+    }
 
     public function clearConfigCache()
     {
@@ -95,7 +104,7 @@ class HomeController extends Controller
         Mail::to('briskbraintechnologies@gmail.com')->send(new QuoteRequest($validatedData, $subject));
 
         Mail::to($validatedData['email'])->send(new UserQuoteRequest($validatedData));
-
+        $this->sendMessageApi($validatedData, $subject);
         $routeName = Route::currentRouteName();
         $pageMetadata = PageMetadata::where('page_name', $routeName)->first();
         $title = $pageMetadata ? $pageMetadata->title : "contact|Briksbrain";
@@ -118,6 +127,7 @@ class HomeController extends Controller
     public function sendEmail(Request $request)
     {
         Mail::to('hello@briskbraintech.com')->send(new ContactFormSubmitted($request->all()));
+        $this->sendMessageApi($request->all(), 'Contact Form Submission');
         $resentpost = Post::orderBy('created_at', 'DESC')->get()->take(4);
         $routeName = Route::currentRouteName();
         $pageMetadata = PageMetadata::where('page_name', $routeName)->first();
@@ -260,4 +270,52 @@ class HomeController extends Controller
         }
     }
 
+    private function sendMessageApi($validatedData, $subject)
+    {
+        
+        $curl = curl_init();
+        $message = $subject . ":\n\n";
+        foreach ($validatedData as $key => $value) {
+            if ($key === '_token') {
+                continue;
+            }
+            $message .= ucfirst($key) . ": " . $value . "\n";
+        }
+        //echo $message;exit; _token
+
+        curl_setopt_array($curl, [
+            CURLOPT_URL => 'https://instamessage.in/api/v1/messages/send',
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => 30,
+            CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => json_encode([
+                'instance_id' => 'ebf2cdfe-bdf0-4d53-b9c5-43580491e790',
+                'to' => '919428889935',
+                'message' => 'test test',
+            ]),
+            CURLOPT_HTTPHEADER => [
+                'Content-Type: application/json',
+                'Accept: application/json',
+                'Authorization: Bearer qi4U2yjXnTrWGpigGexwSmVrNIO4GqDY',
+            ],
+        ]);
+
+        $response = curl_exec($curl);
+        $res = '';
+        if ($response === false) {
+            // Couldn't reach the API at all (DNS, timeout, SSL, ...).
+            $res = 'Connection error: ' . curl_error($curl);
+        } else {
+            $status = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+            $data = json_decode($response, true);
+
+            if ($status === 200 && ! empty($data['success'])) {
+                $res = 'Sent! Message ID: ' . $data['message_id'];
+            } else {
+                $res = "Failed (HTTP $status): " . ($data['error'] ?? $response);
+            }
+        }
+        $res = "Whatsapp API Response: " . $res; 
+        Log::info($res);
+    }
 }
