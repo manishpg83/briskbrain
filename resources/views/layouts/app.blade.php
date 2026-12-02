@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="bb-site">
 
 <head>
     <meta charset="utf-8">
@@ -55,6 +55,9 @@
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/style.css') }}">
     <link href="{{ asset('assets/frontend/css/custom.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800&display=swap">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/site.css') }}?v={{ @filemtime(public_path('assets/frontend/css/site.css')) }}">
 
     <!-- Google Tag Manager -->
     <script>
@@ -116,6 +119,8 @@
     <script type="text/javascript" src="{{ asset('assets/frontend/js/isotope.min.js') }}" defer></script>
     <script type="text/javascript" src="{{ asset('assets/frontend/js/custom.js') }}" defer></script>
     <script type="text/javascript" src="{{ asset('assets/frontend/js/common.js') }}" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+    <script src="{{ asset('assets/frontend/js/site.js') }}?v={{ @filemtime(public_path('assets/frontend/js/site.js')) }}" defer></script>
 
     <script>
         let mybutton = document.getElementById("btn-back-to-top");

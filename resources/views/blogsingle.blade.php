@@ -1,183 +1,132 @@
-    @extends('layouts.app')
-    @section('title', $viewblogs->name . ' - BriskBrain Technologies')
-    @section('meta-title', $viewblogs->meta_title . ' - BriskBrain Technologies')
-    @section('meta-description', $viewblogs->meta_description . ' - BriskBrain Technologies')
-    @section('meta-keywords', $viewblogs->meta_keywords . ' - BriskBrain Technologies')
+@extends('layouts.app')
+@section('title', $viewblogs->name . ' - BriskBrain Technologies')
+@section('meta-title', $viewblogs->meta_title . ' - BriskBrain Technologies')
+@section('meta-description', $viewblogs->meta_description . ' - BriskBrain Technologies')
+@section('meta-keywords', $viewblogs->meta_keywords . ' - BriskBrain Technologies')
 
-    @section('og-title', $viewblogs->meta_title)
-    @section('og-description', $viewblogs->meta_description)
-    @section('og-url', url()->current())
-    @section('og-site-name', 'BriskBrain Technologies')
-    @section('og-type', 'article')
-    @section('og-locale', 'en_US')
-    @section('og-image', asset(ltrim($viewblogs->image, '/')))
+@section('og-title', $viewblogs->meta_title)
+@section('og-description', $viewblogs->meta_description)
+@section('og-url', url()->current())
+@section('og-site-name', 'BriskBrain Technologies')
+@section('og-type', 'article')
+@section('og-locale', 'en_US')
+@section('og-image', asset(ltrim($viewblogs->image, '/')))
 
-    @section('content')
-        <section class="banner-section blog-banner">
-            <div class="container">
-                <div class="contents">
-                    <h1>Blog</h1>
-                    <p>Do you want to discuss your project with us? Well, give us a call,
-                        send us an email or fill out below form.</p>
-                </div>
-            </div>
-        </section>
-        <section class="blog-section pb-0">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-8 col-lg-9">
-                        <div class="blog-content">
-                            <ul class="blog-content-common">
-                                <h4 class="mb-0">{!! $viewblogs->name !!}</h4>
-                                <li class="pb-2">
-                                    <figure class="blog-pic">
-                                        <img class="img-fluid" src="{{ $viewblogs->image }}" alt="">
-                                    </figure>
-                                    <p class="time">{{ $viewblogs->created_at->format('F d, Y') }}</p>
-                                    <h5>{{ $viewblogs->name }}</h5>
-                                    <div class="overflow-auto p-3 bg-white"
-                                        style="max-width: 1160px; max-height: 1000px; overflow-y: scroll;">
-                                        <p>{!! $viewblogs->description !!}</p>
-                                    </div>
-                                    <div class="box">
-                                        <ul class="blog-info" style="float: left">
-                                            @if ($viewblogs->comments->count() == 0)
-                                                <li class="comment"><a href="javascript:void(0)">No comments yet</a></li>
-                                            @else
-                                                <li class="comment"><a
-                                                        href="javascript:void(0)">{{ $viewblogs->comments->count() }}
-                                                        comments</a></li>
-                                            @endif
-                                            <li class="icon-men">By Admin</li>
-                                        </ul>
+@section('content')
+@php
+    $comments = $viewblogs->comments->sortByDesc('created_at')->values();
+    $count = $comments->count();
+@endphp
 
-                                        <div class="social-media-box socialbox" style="float: right">
-                                            <ul>
-                                                <li><a target="_blank"
-                                                        href="https://www.facebook.com/sharer/sharer.php?u={{ url()->current() }}"><i
-                                                            class="fa fa-facebook"></i></a></li>
-                                                <li><a target="_blank"
-                                                        href="https://www.linkedin.com/shareArticle?url={{ url()->current() }}"><i
-                                                            class="fa fa-linkedin"></i></a></li>
-                                                <li><a target="_blank"
-                                                        href="https://twitter.com/intent/tweet?url={{ url()->current() }}&text=Check%20out%20this%20awesome%20blog%20post%3A%20{{ urlencode($viewblogs->title) }}"><i
-                                                            class="fa fa-twitter"></i></a></li>
-                                                <li><a target="_blank"
-                                                        href="https://api.whatsapp.com/send?text=Check%20out%20this%20awesome%20blog%20post%3A%20{{ urlencode($viewblogs->title) }}%20- {{ url()->current() }}"><i
-                                                            class="fa fa-whatsapp"></i></a></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <div class="comment-section" style="margin-top: 27px;">
-                                        <h4>Comments</h4>
-                                        @include('commentsDisplay', [
-                                            'comments' => $viewblogs->comments,
-                                            'post_id' => $viewblogs->id,
-                                        ])
-                                        <div class="comment-body">
-                                            <form method="post" action="{{ route('comments.store') }}">
-                                                @csrf
-                                                @if (!auth()->check())
-                                                    <div class="form-group">
-                                                        <input type="text" name="name" class="form-control"
-                                                            placeholder="Your name" />
-                                                    </div>
-                                                    <div class="form-group">
-                                                        <input type="email" name="email" class="form-control"
-                                                            placeholder="Your email" />
-                                                    </div>
-                                                @endif
-                                                <div class="form-group">
-                                                    <textarea class="form-control" name="body"></textarea>
-                                                    <input type="hidden" name="post_id" value="{{ $viewblogs->id }}" />
-                                                </div>
-                                                <div class="form-group">
-                                                    <input type="submit" class="btn btn-primary comment-submit"
-                                                        value="Add Comment" />
-                                                </div>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
+@include('frontend.partials.assets')
+
+<div class="bb-home">
+
+    {{-- ================= ARTICLE HERO ================= --}}
+    <section class="bb-pagehero bb-pagehero--article" id="bb-hero">
+        <div class="bb-hero__bg" aria-hidden="true">
+            <span class="bb-blob bb-blob--a"></span>
+            <span class="bb-blob bb-blob--c"></span>
+            <span class="bb-hero__grid"></span>
+            <span class="bb-pagehero__ring bb-pagehero__ring--l"></span>
+        </div>
+        <div class="container bb-pagehero__inner">
+            <nav class="bb-crumbs bb-hero__item" style="--d:0" aria-label="Breadcrumb">
+                <a href="{{ url('/') }}">Home</a><i class="bi bi-chevron-right" aria-hidden="true"></i>
+                <a href="{{ url('blog') }}">Blog</a><i class="bi bi-chevron-right" aria-hidden="true"></i>
+                <span aria-current="page">{{ Str::limit($viewblogs->name, 32) }}</span>
+            </nav>
+            <h1 class="bb-pagehero__title bb-hero__item" style="--d:1">{{ $viewblogs->name }}</h1>
+            <ul class="bb-post__meta bb-post__meta--hero bb-hero__item" style="--d:2">
+                <li><i class="bi bi-calendar3" aria-hidden="true"></i>{{ $viewblogs->created_at->format('F d, Y') }}</li>
+                <li><i class="bi bi-person" aria-hidden="true"></i>By Admin</li>
+                <li><a href="#bb-comments" class="scroll-link"><i class="bi bi-chat-dots" aria-hidden="true"></i>{{ $count ? $count . ' ' . Str::plural('comment', $count) : 'No comments yet' }}</a></li>
+            </ul>
+        </div>
+    </section>
+
+    {{-- ================= ARTICLE ================= --}}
+    <section class="bb-section bb-services bb-blog bb-blog--single">
+        <div class="container bb-blog__layout">
+            <div class="bb-blog__main">
+                <article class="bb-article">
+                    <figure class="bb-article__cover" data-reveal>
+                        <img src="{{ $viewblogs->image }}" alt="{{ $viewblogs->name }}" width="1200" height="700">
+                    </figure>
+
+                    <div class="bb-article__body" data-reveal>
+                        {!! $viewblogs->description !!}
                     </div>
-                    <aside class="col-md-4 col-lg-3">
-                        <div class="blog-sidebar">
-                            <div class="cmn-box archive blog-content-common">
-                                <h4>Recent Posts</h4>
-                                @foreach ($latestposts as $latestitems)
-                                    <div class="article-box">
-                                        <div class="image-blog">
-                                            <a href="{{ url('blogsingle/' . $latestitems->slug) }}">
-                                                <div class="overlay"></div>
-                                                <figure class="blog-pic"><img class="img-fluid"
-                                                        src="{{ $latestitems->image }}" alt=""></figure>
-                                            </a>
-                                        </div>
-                                        <a class="blog-title" text-decoration="none"
-                                            href="{{ url('blogsingle/' . $latestitems->slug) }}">
-                                            <h6
-                                                style="margin-left: 4px; margin-top: 7px; font-size: medium;
-                                    ">
-                                                {{ $latestitems->name }}</h6>
-                                        </a>
-                                        <p class="time fa fa-calendar blogsingle-calendar">
-                                            {{ $latestitems->created_at->format('F d, Y') }}</p>
+
+                    <div class="bb-article__share" data-reveal>
+                        <span>Share this post</span>
+                        @include('frontend.partials.share', ['url' => url()->current(), 'name' => $viewblogs->name])
+                    </div>
+                </article>
+
+                {{-- ================= COMMENTS ================= --}}
+                <div class="bb-discuss" id="bb-comments" data-reveal>
+                    <h2>Comments <span>{{ $count }}</span></h2>
+
+                    @if ($count)
+                        @include('commentsDisplay', ['comments' => $comments, 'post_id' => $viewblogs->id])
+                    @else
+                        <p class="bb-discuss__empty">No comments yet — be the first to share your thoughts.</p>
+                    @endif
+
+                    <div class="bb-discuss__form">
+                        <h3>Leave a comment</h3>
+                        <form method="post" action="{{ route('comments.store') }}" class="bb-form">
+                            @csrf
+                            <div class="bb-form__grid">
+                                @if (!auth()->check())
+                                    <div class="bb-field">
+                                        <label for="c-name">Your name</label>
+                                        <input type="text" name="name" id="c-name" autocomplete="name" placeholder="John Smith">
                                     </div>
-                                @endforeach
+                                    <div class="bb-field">
+                                        <label for="c-email">Your email</label>
+                                        <input type="email" name="email" id="c-email" autocomplete="email" placeholder="you@company.com">
+                                    </div>
+                                @endif
+                                <div class="bb-field bb-field--full">
+                                    <label for="c-body">Comment</label>
+                                    <textarea name="body" id="c-body" rows="5" placeholder="Share your thoughts" required></textarea>
+                                </div>
                             </div>
-                            <div class="cmn-box archive">
-                                <h4>Archives</h4>
-                                <ul>
-                                    @foreach ($archives as $month => $posts)
-                                        <li>
-                                            <a href="#" class="month-link">{{ $month }}</a>
-                                            <ul class="post-submenu" style="display: none">
-                                                @foreach ($posts as $post)
-                                                    <li><a
-                                                            href="{{ route('blogsingle', ['slug' => $post->slug]) }}">{{ $post->name }}</a>
-                                                    </li>
-                                                @endforeach
-                                            </ul>
-                                        </li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                            <div class="cmn-box">
-                                <h4>Pages</h4>
-                                <ul>
-                                    <li><a href="{{ url('home') }}">Home</a></li>
-                                    <li><a href="{{ url('about') }}">About</a></li>
-                                    <li><a href="{{ url('service') }}">Services</a></li>
-                                    <li><a href="{{ url('portfolio') }}">Portfolio</a></li>
-                                    <li><a href="{{ url('blog') }}">Blog</a></li>
-                                    <li><a href="{{ url('contact') }}">Contacts</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </aside>
+                            <input type="hidden" name="post_id" value="{{ $viewblogs->id }}">
+                            <button type="submit" class="bb-btn bb-btn--primary">
+                                Add Comment <i class="bi bi-send" aria-hidden="true"></i>
+                            </button>
+                        </form>
+                    </div>
                 </div>
             </div>
-        </section>
-    @endsection
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script>
-        $(document).ready(function() {
-            // Add click event listener to month links
-            $('.month-link').click(function(event) {
-                event.preventDefault(); // prevent default link behavior
-                var submenu = $(this).next('.post-submenu');
-                if (submenu.is(':visible')) {
-                    submenu.hide();
-                } else {
-                    submenu.show();
-                }
-            });
-            $('.reply-link').click(function(e) {
-                e.preventDefault();
-                $(this).closest('.comment-body').addClass('hide-comment-body');
-                $(this).closest('.comment-body').find('.reply-form').show();
-            });
-        });
-    </script>
+
+            @include('frontend.partials.blog-sidebar', ['recent' => $latestposts, 'archives' => $archives])
+        </div>
+    </section>
+
+    @include('frontend.partials.cta')
+</div>
+
+<script>
+    document.addEventListener('click', function (e) {
+        var toggle = e.target.closest('[data-reply-toggle]');
+        if (toggle) {
+            var form = toggle.nextElementSibling;
+            form.hidden = !form.hidden;
+            toggle.setAttribute('aria-expanded', String(!form.hidden));
+            if (!form.hidden) form.querySelector('textarea').focus();
+            return;
+        }
+
+        var more = e.target.closest('[data-more-comments]');
+        if (more) {
+            var hidden = document.querySelectorAll('.bb-comment[data-more][hidden]');
+            for (var i = 0; i < hidden.length && i < 5; i++) hidden[i].hidden = false;
+            if (hidden.length <= 5) more.remove();
+        }
+    });
+</script>
+@endsection

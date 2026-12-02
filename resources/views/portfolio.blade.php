@@ -12,519 +12,169 @@
 @section('og-description', $ogDescription ?? $metaDescription)
 
 @section('content')
-    <section class="banner-section portfolio-banner">
+@php
+    $filters = [
+        'codeigniter' => 'CodeIgniter',
+        'laravel' => 'Laravel',
+        'magento' => 'Magento',
+        'php' => 'PHP',
+        'webdesign' => 'Web Design',
+        'wordpress' => 'WordPress',
+        'yii' => 'Yii/Yii2',
+        'shopify' => 'Shopify',
+        'python' => 'Python',
+    ];
+
+    // [title, technology label, image, live url|null, filter keys]
+    $works = [
+        ['Deliverywale', 'Laravel', 'deliverywale.webp', 'https://deliverywale.co.in/', ['laravel']],
+        ['Khello', 'Laravel', 'khello.webp', 'https://khello.com.au/', ['laravel']],
+        ['Celergen Swiss', 'Laravel', 'celergen.webp', 'https://celergenswiss.com/', ['laravel']],
+        ['Swiss Caviarlieri', 'Laravel', 'caviarlieri.webp', 'http://51.21.188.137/', ['laravel']],
+        ['Klotho', 'Laravel', 'klotho.webp', 'http://13.61.248.76/', ['laravel']],
+        ['Viscap', 'WordPress', 'viscap.webp', 'https://www.viscap-cs.com/', ['wordpress']],
+        ['Digialch', 'WordPress', 'digialch.webp', 'https://digialch.com/', ['wordpress']],
+        ['G4gift', 'WordPress', 'g4gift.webp', 'https://g4gift.in/', ['wordpress']],
+        ['Princetoncryo', 'Magento', 'PrincetonCryo.webp', 'https://princetoncryo.com/', ['magento']],
+        ['Ledtronix', 'Shopify', 'ledtronixx.webp', 'https://ledtronix.co.za/', ['shopify']],
+        ['Shopdap', 'Magento', 'shopdap.webp', 'https://www.shopdap.com/', ['magento']],
+        ['Trackie', 'Yii/Yii2', 'Trackie.webp', 'https://futuera.mytrackie.com/', ['yii']],
+        ['webcado-kunden', 'WordPress', 'swiss.webp', 'https://webcado-kunden.de/', ['wordpress']],
+        ['Linksupply', 'WordPress', 'linksupply.webp', 'https://linksupply.ie/', ['wordpress']],
+        ['Maximumpaidsurveys', 'WordPress', 'Maximumpaidsurveys.webp', 'https://maximumpaidsurveys.com/', ['wordpress']],
+        ['Fanous', 'Magento', 'Fanous.webp', 'https://fanous.com/', ['magento']],
+        ['ScanUrl', 'PHP', 'ScanURL.webp', 'https://scanurl.net/', ['php']],
+        ['Clickwik', 'Laravel', 'clickwik.webp', 'https://clickwik.in/', ['laravel']],
+        ['Nchealthhub', 'Laravel', 'nclhealth.webp', 'https://www.nchealthhub.com/', ['laravel']],
+        ['Crowdreviews', 'Yii/Yii2', 'Crowdreviews.webp', 'https://www.crowdreviews.com/', ['yii']],
+        ['Fornebu Pizza', 'CodeIgniter', 'fornebu-pizza.webp', 'https://fornebu.pizza/', ['codeigniter']],
+        ['Vocalegalglobal', 'CodeIgniter', 'Vocalegalglobal.webp', 'https://www.vocalegalglobal.com/', ['codeigniter']],
+        ['Niceg', 'Shopify', 'Niceg.webp', 'https://www.niceg.com/', ['shopify']],
+        ['Plasticblades and scraperite', 'CodeIgniter / Magento', 'plasticblades.webp', 'https://resellers.scraperite.com/plasticblades/', ['codeigniter', 'magento']],
+        ['Royalwholesalecandy', 'Magento', 'royalwholesalecandy.webp', 'https://royalwholesalecandy.com/', ['magento']],
+        ['Snaggletoothstudio', 'Magento', 'Snaggletoothstudio.webp', 'https://snaggletoothstudios.com/', ['magento']],
+        ['Ledtronix', 'Magento', 'ledtronix.webp', 'https://ledtronix.co.za/', ['magento']],
+        ['Eaprincipals', 'WordPress', 'Eaprincipals.webp', 'https://eaprincipals.com/', ['wordpress']],
+        ['Custom Plugin Frontend', 'WordPress', 'cutom_plugin_frontend.webp', null, ['wordpress']],
+        ['Asset Tracking Management', 'Laravel', 'Assets-Management.webp', null, ['laravel']],
+        ['Custom Plugin Backend', 'WordPress', 'cutom_plugin_backend.webp', null, ['wordpress']],
+        ['Vissco', 'Shopify', 'vissco.webp', 'https://www.vissconext.com/', ['webdesign', 'shopify']],
+        ['DrWeiss', 'WordPress', 'weiss.webp', 'https://www.drweiss.com/', ['wordpress']],
+        ['Ohtel', 'Python', 'ohtel.png', 'https://www.ohtel.in/', ['python']],
+        ['Newhom', 'Python', 'newhome.webp', 'https://www.newhom.com.au/', ['python']],
+    ];
+
+    $counts = array_count_values(array_merge(...array_column($works, 4)));
+@endphp
+
+@include('frontend.partials.assets')
+
+<div class="bb-home">
+
+    @include('frontend.partials.page-hero', [
+        'crumbs' => ['Home' => url('/'), 'Portfolio' => null],
+        'title' => 'Our',
+        'highlight' => 'Portfolio',
+        'lead' => 'A selection of websites, online stores and web applications we have designed and built for clients worldwide.',
+        'chips' => [
+            ['bi-layers', 'Laravel'],
+            ['bi-wordpress', 'WordPress'],
+            ['bi-cart3', 'Magento'],
+            ['bi-bag', 'Shopify'],
+        ],
+        'secondary' => ['label' => 'Browse Projects', 'url' => '#bb-work', 'class' => 'scroll-link'],
+    ])
+
+    {{-- ================= PROJECTS ================= --}}
+    <section class="bb-section bb-services bb-portfolio bb-gallery" id="bb-work">
         <div class="container">
-            <div class="contents">
-                <h1>Our Portfolio</h1>
+            <div class="bb-head bb-head--center" data-reveal>
+                <p class="bb-eyebrow">{{ count($works) }} projects</p>
+                <h2>Latest from Our Lovely Work</h2>
             </div>
-        </div>
-    </section>
-    <section class="portfolio-outer padding-lg">
-        <div class="container text-center">
-            <h2 class="main-title">Portfolio</h2>
-            <div class="isotopeFilters">
-                <ul class="portfolio-filter clearfix">
-                    <li class="active"><a href="#" data-filter="*">All</a></li>
-                    <li><a href="#" data-filter=".application">CodeIgniter</a></li>
-                    <li><a href="#" data-filter=".business">Laravel</a></li>
-                    <li><a href="#" data-filter=".company">Magento</a></li>
-                    <li><a href="#" data-filter=".software">PHP</a></li>
-                    <li><a href="#" data-filter=".webapp">Web Design</a></li>
-                    <li><a href="#" data-filter=".wordpress">WordPress</a></li>
-                    <li><a href="#" data-filter=".yiitwo">Yii/Yii2</a></li>
-                    <li><a href="#" data-filter=".Shopify">Shopify</a></li>
-                    <li><a href="#" data-filter=".python">Python</a></li>
-                </ul>
+
+            <div class="bb-filters" role="group" aria-label="Filter projects by technology" data-reveal>
+                <button type="button" class="is-active" data-filter="*" aria-pressed="true">All <span>{{ count($works) }}</span></button>
+                @foreach ($filters as $key => $label)
+                    <button type="button" data-filter="{{ $key }}" aria-pressed="false">{{ $label }} <span>{{ $counts[$key] ?? 0 }}</span></button>
+                @endforeach
             </div>
-            <ul class="row portfolio clearfix isotopeContainer">
-                <li class="col-6 col-md-4 isotopeSelector business">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Deliverywale</h2>
-                            <p>Laravel</p>
-                            <a class="galleryItem"
-                                href="{{ asset('assets/frontend/img/portfoliyo/deliverywale.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://deliverywale.co.in/" target="_blank"><span class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/deliverywale.webp') }}"
-                                class="img-responsive" alt="deliverywale"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector business">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Khello</h2>
-                            <p>Laravel</p>
-                            <a class="galleryItem" href="{{ asset('assets/frontend/img/portfoliyo/khello.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://khello.com.au/" target="_blank"><span class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/khello.webp') }}" class="img-responsive"
-                                alt="khello"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector business">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Celergen Swiss</h2>
-                            <p>Laravel</p>
-                            <a class="galleryItem" href="{{ asset('assets/frontend/img/portfoliyo/celergen.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://celergenswiss.com/" target="_blank"><span class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/celergen.webp') }}"
-                                class="img-responsive" alt="celergen"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector business">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Swiss Caviarlieri</h2>
-                            <p>Laravel</p>
-                            <a class="galleryItem"
-                                href="{{ asset('assets/frontend/img/portfoliyo/caviarlieri.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="http://51.21.188.137/" target="_blank"><span class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/caviarlieri.webp') }}"
-                                class="img-responsive" alt="caviarlieri"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector business">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Klotho</h2>
-                            <p>Laravel</p>
-                            <a class="galleryItem" href="{{ asset('assets/frontend/img/portfoliyo/klotho.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="http://13.61.248.76/" target="_blank"><span class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/klotho.webp') }}" class="img-responsive"
-                                alt="klotho"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector wordpress">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Viscap</h2>
-                            <p>WordPress</p>
-                            <a class="galleryItem" href="{{ asset('assets/frontend/img/portfoliyo/viscap.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://www.viscap-cs.com/" target="_blank"><span class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/viscap.webp') }}"
-                                class="img-responsive" alt="viscap"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector wordpress">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Digialch</h2>
-                            <p>WordPress</p>
-                            <a class="galleryItem"
-                                href="{{ asset('assets/frontend/img/portfoliyo/digialch.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://digialch.com/" target="_blank"><span class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/digialch.webp') }}"
-                                class="img-responsive" alt="digialch"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector wordpress">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>G4gift</h2>
-                            <p>WordPress</p>
-                            <a class="galleryItem" href="{{ asset('assets/frontend/img/portfoliyo/g4gift.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://g4gift.in/" target="_blank"><span class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/g4gift.webp') }}"
-                                class="img-responsive" alt="g4gift"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector company">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Princetoncryo</h2>
-                            <p>Magento</p>
-                            <a class="galleryItem"
-                                href="{{ asset('assets/frontend/img/portfoliyo/PrincetonCryo.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://princetoncryo.com/" target="_blank"><span class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/PrincetonCryo.webp') }}"
-                                class="img-responsive" alt="PrincetonCryo"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector Shopify">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Ledtronix</h2>
-                            <p>Shopify</p>
-                            <a class="galleryItem"
-                                href="{{ asset('assets/frontend/img/portfoliyo/ledtronixx.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://ledtronix.co.za/" target="_blank"><span class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/ledtronixx.webp') }}"
-                                class="img-responsive" alt="ledtronix"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector company">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Shopdap</h2>
-                            <p>Magento</p>
-                            <a class="galleryItem"
-                                href="{{ asset('assets/frontend/img/portfoliyo/shopdap.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://www.shopdap.com/" target="_blank"><span class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/shopdap.webp') }}"
-                                class="img-responsive" alt="shopdap"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector yiitwo">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Trackie</h2>
-                            <p>Yii/Yii2</p>
-                            <a class="galleryItem"
-                                href="{{ asset('assets/frontend/img/portfoliyo/Trackie.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://futuera.mytrackie.com/" target="_blank"><span
-                                    class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/Trackie.webp') }}"
-                                class="img-responsive" alt="Trackie"></figure>
-                    </div>
-                </li>
 
-                <li class="col-6 col-md-4 isotopeSelector wordpress">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>webcado-kunden</h2>
-                            <p>WordPress</p>
-                            <a class="galleryItem" href="{{ asset('assets/frontend/img/portfoliyo/swiss.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="#" target="_blank"><span class="icon-play-btn"></span></a>
+            <ul class="bb-portfolio__grid" data-gallery>
+                @foreach ($works as $work)
+                    @php $img = asset('assets/frontend/img/portfoliyo/' . $work[2]); @endphp
+                    <li class="bb-work" data-reveal data-cats="{{ implode(' ', $work[4]) }}" style="--i:{{ $loop->index % 3 }}">
+                        <div class="bb-work__media">
+                            <img src="{{ $img }}" alt="{{ $work[0] }}" width="400" height="300" loading="lazy">
+                            <div class="bb-work__overlay">
+                                <a class="galleryItem bb-work__btn" href="{{ $img }}" aria-label="Expand {{ $work[0] }} project image"><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i></a>
+                                @if ($work[3])
+                                    <a class="bb-work__btn" href="{{ $work[3] }}" target="_blank" rel="noopener" aria-label="Visit {{ $work[0] }} website"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+                                @endif
+                            </div>
                         </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/swiss.webp') }}"
-                                class="img-responsive" alt="swiss"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector wordpress">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Linksupply</h2>
-                            <p>WordPress</p>
-                            <a class="galleryItem"
-                                href="{{ asset('assets/frontend/img/portfoliyo/linksupply.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://linksupply.ie/" target="_blank"><span class="icon-play-btn"></span></a>
+                        <div class="bb-work__meta">
+                            <div>
+                                <h3>{{ $work[0] }}</h3>
+                                <p>{{ $work[1] }}</p>
+                            </div>
+                            <span class="bb-work__arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
                         </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/linksupply.webp') }}"
-                                class="img-responsive" alt="linksupply"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector wordpress">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Maximumpaidsurveys</h2>
-                            <p>WordPress</p>
-                            <a class="galleryItem"
-                                href="{{ asset('assets/frontend/img/portfoliyo/Maximumpaidsurveys.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://maximumpaidsurveys.com/" target="_blank"><span
-                                    class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/Maximumpaidsurveys.webp') }}"
-                                class="img-responsive" alt="Maximumpaidsurveys"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector company">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Fanous</h2>
-                            <p>Magento</p>
-                            <a class="galleryItem" href="{{ asset('assets/frontend/img/portfoliyo/Fanous.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://fanous.com/" target="_blank"><span class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/Fanous.webp') }}"
-                                class="img-responsive" alt="Fanous"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector software">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>ScanUrl</h2>
-                            <p>PHP</p>
-                            <a class="galleryItem"
-                                href="{{ asset('assets/frontend/img/portfoliyo/ScanURL.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://scanurl.net/" target="_blank"><span class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/ScanURL.webp') }}"
-                                class="img-responsive" alt="ScanURL"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector business">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Clickwik</h2>
-                            <p>Laravel</p>
-                            <a class="galleryItem"
-                                href="{{ asset('assets/frontend/img/portfoliyo/clickwik.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://clickwik.in/" target="_blank"><span class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/clickwik.webp') }}"
-                                class="img-responsive" alt="clickwik"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector business">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Nchealthhub</h2>
-                            <p>Laravel</p>
-                            <a class="galleryItem"
-                                href="{{ asset('assets/frontend/img/portfoliyo/nclhealth.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://www.nchealthhub.com/" target="_blank"><span
-                                    class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/nclhealth.webp') }}"
-                                class="img-responsive" alt="nclhealth"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector yiitwo">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Crowdreviews</h2>
-                            <p>Yii/Yii2</p>
-                            <a class="galleryItem"
-                                href="{{ asset('assets/frontend/img/portfoliyo/Crowdreviews.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://www.crowdreviews.com/" target="_blank"><span
-                                    class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/Crowdreviews.webp') }}"
-                                class="img-responsive" alt="Crowdreviews"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector application">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Fornebu Pizza</h2>
-                            <p>CodeIgniter</p>
-                            <a class="galleryItem"
-                                href="{{ asset('assets/frontend/img/portfoliyo/fornebu-pizza.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://fornebu.pizza/" target="_blank"><span class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/fornebu-pizza.webp') }}"
-                                class="img-responsive" alt="fornebu-pizza"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector application">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Vocalegalglobal</h2>
-                            <p>CodeIgniter</p>
-                            <a class="galleryItem"
-                                href="{{ asset('assets/frontend/img/portfoliyo/Vocalegalglobal.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://www.vocalegalglobal.com/" target="_blank"><span
-                                    class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/Vocalegalglobal.webp') }}"
-                                class="img-responsive" alt="Vocalegalglobal"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector  Shopify">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Niceg</h2>
-                            <p>Shopify</p>
-                            <a class="galleryItem" href="{{ asset('assets/frontend/img/portfoliyo/Niceg.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://www.niceg.com/" target="_blank"><span class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/Niceg.webp') }}"
-                                class="img-responsive" alt="Niceg"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector application company">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Plasticblades and scraperite</h2>
-                            <p>CodeIgniter / Magento</p>
-                            <a class="galleryItem"
-                                href="{{ asset('assets/frontend/img/portfoliyo/plasticblades.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://resellers.scraperite.com/plasticblades/" target="_blank"><span
-                                    class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/plasticblades.webp') }}"
-                                class="img-responsive" alt="plasticblades"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector company">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Royalwholesalecandy</h2>
-                            <p>Magento</p>
-                            <a class="galleryItem"
-                                href="{{ asset('assets/frontend/img/portfoliyo/royalwholesalecandy.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://royalwholesalecandy.com/" target="_blank"><span
-                                    class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/royalwholesalecandy.webp') }}"
-                                class="img-responsive" alt="royalwholesalecandy"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector company">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Snaggletoothstudio</h2>
-                            <p>Magento</p>
-                            <a class="galleryItem"
-                                href="{{ asset('assets/frontend/img/portfoliyo/Snaggletoothstudio.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://snaggletoothstudios.com/" target="_blank"><span
-                                    class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/Snaggletoothstudio.webp') }}"
-                                class="img-responsive" alt="Snaggletoothstudio"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector company">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Ledtronix</h2>
-                            <p>Magento</p>
-                            <a class="galleryItem"
-                                href="{{ asset('assets/frontend/img/portfoliyo/ledtronix.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://ledtronix.co.za/" target="_blank"><span class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/ledtronix.webp') }}"
-                                class="img-responsive" alt="ledtronix"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector wordpress">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Eaprincipals</h2>
-                            <p>WordPress</p>
-                            <a class="galleryItem"
-                                href="{{ asset('assets/frontend/img/portfoliyo/Eaprincipals.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://eaprincipals.com/" target="_blank"><span class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/Eaprincipals.webp') }}"
-                                class="img-responsive" alt="Eaprincipals"></figure>
-                    </div>
-                </li>
-
-                <li class="col-6 col-md-4 isotopeSelector wordpress">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Custom Plugin Frontend</h2>
-                            <p>WordPress</p>
-                            <a class="galleryItem"
-                                href="{{ asset('assets/frontend/img/portfoliyo/cutom_plugin_frontend.webp  ') }}"><span
-                                    class="icon-expand"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/cutom_plugin_frontend.webp') }}"
-                                class="img-responsive" alt="cutom_plugin_frontend"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector business">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Asset Tracking Management</h2>
-                            <p>Laravel</p>
-                            <a class="galleryItem"
-                                href="{{ asset('assets/frontend/img/portfoliyo/Assets-Management.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/Assets-Management.webp') }}"
-                                class="img-responsive" alt="Assets-Management"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector wordpress">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Custom Plugin Backend</h2>
-                            <p>WordPress</p>
-                            <a class="galleryItem"
-                                href="{{ asset('assets/frontend/img/portfoliyo/cutom_plugin_backend.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/cutom_plugin_backend.webp') }}"
-                                class="img-responsive" alt="cutom_plugin_backend"></figure>
-                    </div>
-                </li>
-
-                <li class="col-6 col-md-4 isotopeSelector webapp Shopify">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Vissco</h2>
-                            <p>Shopify</p>
-                            <a class="galleryItem" href="{{ asset('assets/frontend/img/portfoliyo/vissco.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://www.vissconext.com/" target="_blank"><span class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/vissco.webp') }}"
-                                class="img-responsive" alt="vissco"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector wordpress">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>DrWeiss</h2>
-                            <p>WordPress</p>
-                            <a class="galleryItem" href="{{ asset('assets/frontend/img/portfoliyo/weiss.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://www.drweiss.com/" target="_blank"><span class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/weiss.webp') }}"
-                                class="img-responsive" alt="weiss"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector python">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Ohtel</h2>
-                            <p>Python</p>
-                            <a class="galleryItem" href="{{ asset('assets/frontend/img/portfoliyo/ohtel.png') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://www.ohtel.in/" target="_blank"><span class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/ohtel.png') }}" class="img-responsive"
-                                alt="clickwik.webp"></figure>
-                    </div>
-                </li>
-                <li class="col-6 col-md-4 isotopeSelector python">
-                    <div class="inner">
-                        <div class="overlay">
-                            <h2>Newhom</h2>
-                            <p>Python</p>
-                            <a class="galleryItem"
-                                href="{{ asset('assets/frontend/img/portfoliyo/newhome.webp') }}"><span
-                                    class="icon-expand"></span></a>
-                            <a href="https://www.newhom.com.au/" target="_blank"><span class="icon-play-btn"></span></a>
-                        </div>
-                        <figure><img src="{{ asset('assets/frontend/img/portfoliyo/newhome.webp') }}"
-                                class="img-responsive" alt="clickwik.webp"></figure>
-                    </div>
-                </li>
+                    </li>
+                @endforeach
             </ul>
+            <p class="bb-gallery__status" aria-live="polite"></p>
         </div>
     </section>
+
+    {{-- ================= SERVICES ================= --}}
+    <section class="bb-section bb-expertise bb-detail__more">
+        <div class="container">
+            <div class="bb-head bb-head--split" data-reveal>
+                <div>
+                    <p class="bb-eyebrow">Behind the work</p>
+                    <h2>Development Services</h2>
+                </div>
+                <a href="{{ url('services') }}" class="bb-link">All services <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            @include('frontend.partials.tech-cards')
+        </div>
+    </section>
+
+    @include('frontend.partials.cta')
+</div>
+
+<script>
+    (function () {
+        var buttons = document.querySelectorAll('.bb-filters button');
+        var cards = document.querySelectorAll('[data-gallery] .bb-work');
+        var status = document.querySelector('.bb-gallery__status');
+
+        buttons.forEach(function (button) {
+            button.addEventListener('click', function () {
+                var filter = button.getAttribute('data-filter');
+                var shown = 0;
+
+                buttons.forEach(function (b) {
+                    b.classList.toggle('is-active', b === button);
+                    b.setAttribute('aria-pressed', String(b === button));
+                });
+
+                cards.forEach(function (card) {
+                    var match = filter === '*' || card.getAttribute('data-cats').split(' ').indexOf(filter) !== -1;
+                    card.hidden = !match;
+                    if (match) {
+                        shown++;
+                        // Replay a short entrance so the grid change is visible
+                        card.classList.remove('is-filtered');
+                        void card.offsetWidth;
+                        card.classList.add('is-filtered', 'is-in', 'is-settled');
+                    }
+                });
+
+                status.textContent = shown + ' ' + (shown === 1 ? 'project' : 'projects') + ' shown';
+            });
+        });
+    })();
+</script>
 @endsection

@@ -68,13 +68,13 @@
                     aria-label="Toggle navigation"> <span class="navbar-toggler-icon"></span> </button>
                 <div class="collapse navbar-collapse" id="navbarsExampleDefault">
                     <ul class="mr-auto navbar-nav">
-                        <li class="nav-item">
+                        <li class="nav-item {{ request()->is('/') ? 'active' : '' }}">
                             <a class="nav-link" href="{{ url('/') }}">Home</a>
                         </li>
-                        <li class="nav-item">
+                        <li class="nav-item {{ request()->is('about') ? 'active' : '' }}">
                             <a class="nav-link" href="{{ url('/about') }}">About</a>
                         </li>
-                        <li class="nav-item dropdown">
+                        <li class="nav-item dropdown {{ request()->is('services', '*-development') ? 'active' : '' }}">
                             <a href="{{ url('services') }}" class="nav-link dropdown-toggle">Services</a>
                             <div class="dropdown-menu" aria-labelledby="dropdown2">
                                 <div class="inner">
@@ -97,13 +97,13 @@
                                 </div>
                             </div>
                         </li>
-                        <li class="nav-item">
+                        <li class="nav-item {{ request()->is('portfolio') ? 'active' : '' }}">
                             <a class="nav-link" href="{{ url('portfolio') }}">Portfolio</a>
                         </li>
-                        <li class="nav-item">
+                        <li class="nav-item {{ request()->is('blog', 'blogsingle/*') ? 'active' : '' }}">
                             <a class="nav-link" href="{{ url('blog') }}">Blog</a>
                         </li>
-                        <li class="nav-item">
+                        <li class="nav-item {{ request()->is('contact') ? 'active' : '' }}">
                             <a class="nav-link" href="{{ url('contact') }}">Contacts</a>
                         </li>
                     </ul>

@@ -3,268 +3,78 @@
 @section('meta-title', $metaTitle)
 @section('meta-description', $metaDescription)
 @section('content')
-    <!DOCTYPE html>
-    <html>
+@php
+    // One burst of confetti: [left %, delay ms, rotation deg, colour]
+    $colors = ['#16172f', '#f68712', '#b85400', '#ffc266', '#e2740a', '#2a2d5a'];
+    $confetti = [];
+    for ($i = 0; $i < 28; $i++) {
+        $confetti[] = [($i * 37) % 100, ($i * 53) % 700, ($i * 47) % 180 - 90, $colors[$i % count($colors)]];
+    }
+@endphp
 
-    <head>
-        <style>
-            .confetti {
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                position: absolute;
-                width: 100%;
-                height: 100%;
-                overflow: hidden;
-                z-index: 1000;
-            }
+@include('frontend.partials.assets')
 
-            .confetti-piece {
-                position: absolute;
-                width: 10px;
-                height: 30px;
-                background: #ffd300;
-                top: 0;
-                opacity: 0;
-            }
+<div class="bb-home">
 
-            .confetti-piece:nth-child(1) {
-                left: 7%;
-                -webkit-transform: rotate(-40deg);
-                -webkit-animation: makeItRain 1000ms infinite ease-out;
-                -webkit-animation-delay: 182ms;
-                -webkit-animation-duration: 1116ms;
-            }
+    <section class="bb-pagehero bb-thanks" id="bb-hero">
+        <div class="bb-hero__bg" aria-hidden="true">
+            <span class="bb-blob bb-blob--a"></span>
+            <span class="bb-blob bb-blob--b"></span>
+            <span class="bb-blob bb-blob--c"></span>
+            <span class="bb-hero__grid"></span>
+            <span class="bb-pagehero__ring bb-pagehero__ring--l"></span>
+            <span class="bb-pagehero__ring bb-pagehero__ring--r"></span>
+        </div>
 
-            .confetti-piece:nth-child(2) {
-                left: 14%;
-                -webkit-transform: rotate(4deg);
-                -webkit-animation: makeItRain 1000ms infinite ease-out;
-                -webkit-animation-delay: 161ms;
-                -webkit-animation-duration: 1076ms;
-            }
+        <div class="bb-confetti" aria-hidden="true">
+            @foreach ($confetti as [$left, $delay, $rotate, $color])
+                <i style="--x:{{ $left }}%; --d:{{ $delay }}ms; --r:{{ $rotate }}deg; --c:{{ $color }}"></i>
+            @endforeach
+        </div>
 
-            .confetti-piece:nth-child(3) {
-                left: 21%;
-                -webkit-transform: rotate(-51deg);
-                -webkit-animation: makeItRain 1000ms infinite ease-out;
-                -webkit-animation-delay: 481ms;
-                -webkit-animation-duration: 1103ms;
-            }
-
-            .confetti-piece:nth-child(4) {
-                left: 28%;
-                -webkit-transform: rotate(61deg);
-                -webkit-animation: makeItRain 1000ms infinite ease-out;
-                -webkit-animation-delay: 334ms;
-                -webkit-animation-duration: 708ms;
-            }
-
-            .confetti-piece:nth-child(5) {
-                left: 35%;
-                -webkit-transform: rotate(-52deg);
-                -webkit-animation: makeItRain 1000ms infinite ease-out;
-                -webkit-animation-delay: 302ms;
-                -webkit-animation-duration: 776ms;
-            }
-
-            .confetti-piece:nth-child(6) {
-                left: 42%;
-                -webkit-transform: rotate(38deg);
-                -webkit-animation: makeItRain 1000ms infinite ease-out;
-                -webkit-animation-delay: 180ms;
-                -webkit-animation-duration: 1168ms;
-            }
-
-            .confetti-piece:nth-child(7) {
-                left: 49%;
-                -webkit-transform: rotate(11deg);
-                -webkit-animation: makeItRain 1000ms infinite ease-out;
-                -webkit-animation-delay: 395ms;
-                -webkit-animation-duration: 1200ms;
-            }
-
-            .confetti-piece:nth-child(8) {
-                left: 56%;
-                -webkit-transform: rotate(49deg);
-                -webkit-animation: makeItRain 1000ms infinite ease-out;
-                -webkit-animation-delay: 14ms;
-                -webkit-animation-duration: 887ms;
-            }
-
-            .confetti-piece:nth-child(9) {
-                left: 63%;
-                -webkit-transform: rotate(-72deg);
-                -webkit-animation: makeItRain 1000ms infinite ease-out;
-                -webkit-animation-delay: 149ms;
-                -webkit-animation-duration: 805ms;
-            }
-
-            .confetti-piece:nth-child(10) {
-                left: 70%;
-                -webkit-transform: rotate(10deg);
-                -webkit-animation: makeItRain 1000ms infinite ease-out;
-                -webkit-animation-delay: 351ms;
-                -webkit-animation-duration: 1059ms;
-            }
-
-            .confetti-piece:nth-child(11) {
-                left: 77%;
-                -webkit-transform: rotate(4deg);
-                -webkit-animation: makeItRain 1000ms infinite ease-out;
-                -webkit-animation-delay: 307ms;
-                -webkit-animation-duration: 1132ms;
-            }
-
-            .confetti-piece:nth-child(12) {
-                left: 84%;
-                -webkit-transform: rotate(42deg);
-                -webkit-animation: makeItRain 1000ms infinite ease-out;
-                -webkit-animation-delay: 464ms;
-                -webkit-animation-duration: 776ms;
-            }
-
-            .confetti-piece:nth-child(13) {
-                left: 91%;
-                -webkit-transform: rotate(-72deg);
-                -webkit-animation: makeItRain 1000ms infinite ease-out;
-                -webkit-animation-delay: 429ms;
-                -webkit-animation-duration: 818ms;
-            }
-
-            .confetti-piece:nth-child(odd) {
-                background: #7431e8;
-            }
-
-            .confetti-piece:nth-child(even) {
-                z-index: 1;
-            }
-
-            .confetti-piece:nth-child(4n) {
-                width: 5px;
-                height: 12px;
-                -webkit-animation-duration: 2000ms;
-            }
-
-            .confetti-piece:nth-child(3n) {
-                width: 3px;
-                height: 10px;
-                -webkit-animation-duration: 2500ms;
-                -webkit-animation-delay: 1000ms;
-            }
-
-            .follow-us-thanyou {
-                list-style: none;
-                /* Remove the bullet points */
-                padding: 0;
-                /* Remove any default padding */
-                margin-top: 20px;
-            }
-
-            .follow-us-thanyou li {
-                display: inline;
-                /* Display list items in a horizontal line */
-                margin-right: 10px;
-                /* Add spacing between icons (adjust as needed) */
-            }
-
-            .follow-us-thanyou a i {
-                font-size: 30px;
-                /* Adjust the font size to increase the icon size */
-            }
-
-            .confetti-piece:nth-child(4n-7) {
-                background: red;
-            }
-
-            @-webkit-keyframes makeItRain {
-                from {
-                    opacity: 0;
-                }
-
-                50% {
-                    opacity: 1;
-                }
-
-                to {
-                    -webkit-transform: translateY(350px);
-                }
-
-
-            }
-        </style>
-    </head>
-
-    <body>
-        <section class="technologies-section">
-            <div class="confetti-container">
-                <div class="container">
-                    <h2 class="main-title">Thank You for Contacting Us!</h2>
-                    <div class="row">
-                        <div class="col-lg-12 cnt-block website-technologies">
-                            <h5 class="service-provider-title-thankyou">We appreciate your feedback and will get back to you
-                                as soon as possible.</h5>
-                            <div class="text-center"> <!-- Add this div to center-align the link -->
-                                <a href="{{ route('home') }}">Back to Home</a>
-                            </div>
-                        </div>
+        <div class="container">
+            <div class="bb-thanks__card bb-hero__item" style="--d:0">
+                <div class="bb-thanks__check" aria-hidden="true">
+                    <svg viewBox="0 0 52 52" focusable="false">
+                        <circle cx="26" cy="26" r="24" />
+                        <path d="M15 27l7 7 15-16" />
+                    </svg>
+                </div>
+                <p class="bb-eyebrow">Message received</p>
+                <h1 class="bb-pagehero__title">Thank You for <span class="bb-grad-text">Contacting Us!</span></h1>
+                <p class="bb-pagehero__lead">We appreciate your feedback and will get back to you as soon as possible.</p>
+                <div class="bb-hero__actions bb-pagehero__actions">
+                    <a href="{{ route('home') }}" class="bb-btn bb-btn--primary">
+                        <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to Home
+                    </a>
+                    <a href="{{ url('portfolio') }}" class="bb-btn bb-btn--ghost">
+                        See Our Work <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+                <div class="bb-thanks__social">
+                    <span>Follow us while you wait</span>
+                    <div class="bb-share">
+                        <a href="https://www.facebook.com/BriskBrainTechnologies/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+                        <a href="https://teams.microsoft.com/l/chat/0/0?users=manish.bhuvait@gmail.com" target="_blank" rel="noopener" aria-label="Chat on Microsoft Teams"><i class="bi bi-microsoft-teams" aria-hidden="true"></i></a>
+                        <a href="https://www.linkedin.com/company/briskbrain/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+                        <a href="https://twitter.com/BriskBrain2" target="_blank" rel="noopener" aria-label="Twitter"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
                     </div>
                 </div>
             </div>
-            <div class="text-center"> <!-- Add this div to center-align the follow icons -->
-                <ul class="follow-us-thanyou">
-                    <li>
-                        <a href="https://www.facebook.com/BriskBrainTechnologies/" target="_blank"><i class="fa fa-facebook"
-                                aria-hidden="true"></i></a>
-                    </li>
-                    <li>
-                        <a href="https://teams.microsoft.com/l/chat/0/0?users=manish.bhuvait@gmail.com" target="_blank">
-                            <i class="bi bi-microsoft-teams" aria-hidden="true"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://www.linkedin.com/company/briskbrain/" target="_blank"><i class="fa fa-linkedin"
-                                aria-hidden="true"></i></a>
-                    </li>
-                    <li>
-                        <a href="https://twitter.com/BriskBrain2" target="_blank"><i class="fa fa-twitter"
-                                aria-hidden="true"></i></a>
-                    </li>
-                </ul>
-            </div>
-        </section>
-
-
-
-        <div class="confetti-piece"></div>
-        <div class="confetti-piece"></div>
-        <div class="confetti-piece"></div>
-        <div class="confetti-piece"></div>
-        <div class="confetti-piece"></div>
-        <div class="confetti-piece"></div>
-        <div class="confetti-piece"></div>
-        <div class="confetti-piece"></div>
-        <div class="confetti-piece"></div>
-        <div class="confetti-piece"></div>
-        <div class="confetti-piece"></div>
-        <div class="confetti-piece"></div>
-        <div class="confetti-piece"></div>
-        <div class="confetti-piece"></div>
-        <div class="confetti-piece"></div>
-        <div class="confetti-piece"></div>
-        <div class="confetti-piece"></div>
-        <div class="confetti-piece"></div>
-        <div class="confetti-piece"></div>
-        <div class="confetti-piece"></div>
-        <div class="confetti-piece"></div>
-        <div class="confetti-piece"></div>
-        <div class="confetti-piece"></div>
-        <div class="confetti-piece"></div>
-        <div class="confetti-piece"></div>
-        <!-- Add more .confetti-piece elements here for more confetti pieces -->
         </div>
-    </body>
+    </section>
 
-    </html>
-
+    <section class="bb-section bb-services bb-detail__more">
+        <div class="container">
+            <div class="bb-head bb-head--split" data-reveal>
+                <div>
+                    <p class="bb-eyebrow">Explore more</p>
+                    <h2>Our Services</h2>
+                </div>
+                <a href="{{ url('services') }}" class="bb-link">All services <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            @include('frontend.partials.tech-cards')
+        </div>
+    </section>
+</div>
 @endsection

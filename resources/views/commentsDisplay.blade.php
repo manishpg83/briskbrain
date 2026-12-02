@@ -1,86 +1,52 @@
-<div class="comments-container">
-    @foreach ($comments->take(5)->reverse() as $comment)
-        <div class="comment" data-comment-id="{{ $comment->id }}"
-            @if ($comment->parent_id != null) style="margin-left:40px;" @endif>
-            <div class="comment-header">
-                <img class="avatar user-avatar" style="border-radius: 20%" width="40px" height="40px" src="{{ $comment->avatar }}" alt="{{ $comment->user ? $comment->user->name : 'Anonymous' }}">
-                <h6 class="comment-author">{{ $comment->user ? $comment->user->name : 'Anonymous' }}</h6>
-            </div>
-            <div class="comment-body">
+{{--
+    Comment thread (recursive). $comments, $post_id, $depth (0 = top level).
+    Top-level comments beyond the first five stay hidden until "View more" is clicked.
+--}}
+@php $depth = $depth ?? 0; @endphp
+<ol class="bb-comments {{ $depth ? 'bb-comments--replies' : '' }}">
+    @foreach ($comments as $comment)
+        @php $author = $comment->user->name ?? 'Anonymous'; @endphp
+        <li class="bb-comment" data-comment-id="{{ $comment->id }}" @if (!$depth && $loop->index >= 5) hidden data-more @endif>
+            <img class="bb-comment__avatar" src="{{ $comment->avatar }}" alt="" width="44" height="44" loading="lazy">
+            <div class="bb-comment__main">
+                <div class="bb-comment__head">
+                    <strong>{{ $author }}</strong>
+                    <time datetime="{{ $comment->created_at?->toDateString() }}">{{ $comment->created_at?->format('F d, Y') }}</time>
+                </div>
                 <p>{{ $comment->body }}</p>
-                <a href="#" class="reply-link" style="color: blue !important; margin-left:10px" >Reply</a>
-                <form method="post" action="{{ route('comments.store') }}" class="reply-form" style="display: none">
+                <button type="button" class="bb-comment__reply" data-reply-toggle aria-expanded="false">
+                    <i class="bi bi-reply" aria-hidden="true"></i>Reply
+                </button>
+                <form method="post" action="{{ route('comments.store') }}" class="bb-form bb-replyform" hidden>
                     @csrf
                     @if (!auth()->check())
-                        <div class="form-group">                            
-                            <input type="text" name="name" class="form-control" placeholder="Your name" />
-                        </div>
-                        <div class="form-group">                            
-                            <input type="email" name="email" class="form-control" placeholder="Your email" />
+                        <div class="bb-form__grid">
+                            <div class="bb-field">
+                                <label for="rn-{{ $comment->id }}">Your name</label>
+                                <input type="text" name="name" id="rn-{{ $comment->id }}" autocomplete="name">
+                            </div>
+                            <div class="bb-field">
+                                <label for="re-{{ $comment->id }}">Your email</label>
+                                <input type="email" name="email" id="re-{{ $comment->id }}" autocomplete="email">
+                            </div>
                         </div>
                     @endif
-                    <div class="form-group">                        
-                        <textarea name="body" class="form-control" placeholder="Your comment here..."></textarea>
-                        <input type="hidden" name="post_id" value="{{ $post_id }}" />
-                        <input type="hidden" name="parent_id" value="{{ $comment->id }}" />
+                    <div class="bb-field">
+                        <label for="rb-{{ $comment->id }}">Your reply</label>
+                        <textarea name="body" id="rb-{{ $comment->id }}" rows="3" required></textarea>
                     </div>
-                    <div class="form-group">
-                        <button type="submit" class="btn btn-success">Reply</button>
-                    </div>
+                    <input type="hidden" name="post_id" value="{{ $post_id }}">
+                    <input type="hidden" name="parent_id" value="{{ $comment->id }}">
+                    <button type="submit" class="bb-btn bb-btn--primary">Post Reply</button>
                 </form>
-                <div class="replies-container">
-                    @include('commentsDisplay', ['comments' => $comment->replies])
-                </div>
+
+                @if ($comment->replies->count())
+                    @include('commentsDisplay', ['comments' => $comment->replies, 'post_id' => $post_id, 'depth' => $depth + 1])
+                @endif
             </div>
-        </div>
+        </li>
     @endforeach
-    @if ($comments->count() > 5)
-      <button class="btn btn-primary load-more-comments">View more comments</button>
-    @endif
-</div>
-
-<script>
-    $(document).ready(function() {
-        var comments = {!! json_encode($comments->skip(5)->all()) !!};
-        var currentPage = 1;
-        var lastCommentId = null;
-
-        $('.load-more-comments').click(function() {
-            var html = '';
-            var perPage = 5;
-            var start = (currentPage * perPage) - perPage;
-            var end = start + perPage;
-            for (var i = start; i < end; i++) {
-                if (comments[i]) {
-                    html += '<div class="display-comment" data-comment-id="' + comments[i].id +
-                        '" style="margin-left:40px;">' +
-                        '<strong>' + comments[i].user.name + '</strong>' +
-                        '<p>' + comments[i].body + '</p>' +
-                        '</div>';
-                    lastCommentId = comments[i].id;
-                }
-            }
-
-            if (lastCommentId) {
-                $('.display-comment[data-comment-id="' + lastCommentId + '"]').after(html);
-            } else {
-                $('.display-comment').last().after(html);
-            }
-
-            currentPage++;
-
-            if (currentPage > (Math.ceil(comments.length / perPage))) {
-                $('.load-more-comments').hide();
-            }
-        });
-
-        $('.reply-link').click(function(e) {
-            e.preventDefault();
-            // Find the closest .comment-body and add the class to hide it
-            $(this).closest('.comment-body').addClass('hide-comment-body');
-            // Show the reply form
-            $(this).closest('.comment-body').find('.reply-form').show();
-        });
-    });
-</script>
-
+</ol>
+@if (!$depth && $comments->count() > 5)
+    <button type="button" class="bb-btn bb-btn--ghost bb-comments__more" data-more-comments>View more comments</button>
+@endif
