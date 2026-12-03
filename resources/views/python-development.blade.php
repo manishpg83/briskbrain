@@ -17,29 +17,36 @@
     'hero' => [
         'title' => '',
         'highlight' => 'Python',
-        'titleEnd' => 'Development',
-        'lead' => 'From web development to data analysis, machine learning, automation and more.',
+        'titleEnd' => 'Development Company',
+        'lead' => 'Python web applications, APIs, automation and AI solutions built with Django, Flask and FastAPI.',
     ],
     'blocks' => [
-        ['type' => 'text', 'title' => 'Python Development Services', 'body' => [
-            'Python development services encompass a wide range of offerings tailored to various needs, from web development to data analysis, machine learning, automation and more. We are providing below Python development services.',
+        ['type' => 'text', 'eyebrow' => 'Overview', 'title' => 'Python Development Services', 'body' => [
+            'BriskBrain Technologies is a <b>Python development company</b> in Ahmedabad, India. We build web applications, REST APIs, automation tools and data-driven solutions using Python and frameworks such as Django, Flask and FastAPI, for startups and businesses worldwide.',
+            'From property and booking platforms to internal tools that save hours of manual work, our Python developers turn your requirements into reliable, scalable software.',
         ]],
-        ['type' => 'features', 'eyebrow' => 'What we offer', 'title' => 'Our Python Services', 'items' => [
-            ['bi-globe2', 'Web Development', 'Building web applications using Python frameworks like Flask, Django, or FastAPI. These frameworks provide tools and libraries for developing scalable, secure, and feature-rich web applications.'],
-            ['bi-bar-chart-line', 'Data Analysis and Visualization', 'Leveraging Python libraries such as Pandas, NumPy, Matplotlib, and Seaborn to analyze data, derive insights, and create visualizations for reporting and decision-making.'],
-            ['bi-cpu', 'Machine Learning and AI', 'Developing machine learning models and AI applications using libraries like TensorFlow, PyTorch, scikit-learn, and Keras. Python’s simplicity and extensive libraries make it a popular choice for building and deploying ML and AI solutions.'],
-            ['bi-robot', 'Automation and Scripting', 'Writing scripts and automation tools to streamline repetitive tasks, automate workflows, and improve productivity. Python’s simplicity, readability, and cross-platform compatibility make it ideal for automation purposes.'],
-            ['bi-grid-1x2', 'Custom Software Development', 'Building custom software solutions tailored to specific business needs, including CRM systems, ERP systems, inventory management systems, and more, using Python and relevant frameworks.'],
-            ['bi-plug', 'API Development', 'Creating RESTful or GraphQL APIs using Python frameworks like Flask, Django REST Framework, or FastAPI. APIs enable communication between different software systems and facilitate data exchange.'],
-            ['bi-cloud-arrow-up', 'DevOps and Cloud Infrastructure', 'Using Python to automate infrastructure provisioning, deployment, monitoring, and management tasks in DevOps workflows. Python libraries like Fabric, Ansible, and Boto3 are commonly used for this purpose.'],
-            ['bi-clipboard-check', 'Testing and Quality Assurance', 'Writing test scripts and performing automated testing using Python testing frameworks such as pytest, unittest, and behave to ensure the quality and reliability of software applications.'],
-            ['bi-mortarboard', 'Consulting and Training', 'Providing consulting services and training sessions on Python best practices, architecture design, code reviews, performance optimization, and more to improve development processes and outcomes.'],
-            ['bi-tools', 'Maintenance and Support', 'Offering ongoing maintenance, support, and optimization services for existing Python applications, including bug fixes, performance tuning, security updates, and feature enhancements.'],
+        ['type' => 'features', 'eyebrow' => 'What we offer', 'title' => 'Our Python Development Services', 'items' => [
+            ['bi-globe2', 'Web Development', 'Scalable, secure web applications built with Django, Flask or FastAPI.'],
+            ['bi-plug', 'API Development', 'REST and GraphQL APIs that connect your apps, partners and third-party services.'],
+            ['bi-cpu', 'Machine Learning & AI', 'AI-powered features and machine learning models using TensorFlow, PyTorch and scikit-learn.'],
+            ['bi-bar-chart-line', 'Data Analysis & Visualization', 'Turn raw data into reports and dashboards with Pandas, NumPy and Matplotlib.'],
+            ['bi-robot', 'Automation & Scripting', 'Scripts and tools that automate repetitive tasks, data entry and workflows.'],
+            ['bi-grid-1x2', 'Custom Software', 'CRM, ERP, inventory and other business systems built around your processes.'],
+            ['bi-cloud-arrow-up', 'DevOps & Cloud', 'Automated deployment, monitoring and infrastructure on AWS and other clouds.'],
+            ['bi-clipboard-check', 'Testing & QA', 'Automated tests with pytest and unittest to keep your software reliable.'],
+            ['bi-mortarboard', 'Consulting', 'Architecture reviews, code reviews and performance advice for your Python projects.'],
+            ['bi-tools', 'Maintenance & Support', 'Bug fixes, security updates, performance tuning and new features after launch.'],
+        ]],
+        ['type' => 'faq', 'title' => 'Python Development FAQs', 'items' => [
+            ['Which Python framework is best for my project?', 'Django suits full-featured web applications with admin panels, Flask suits smaller and flexible apps, and FastAPI is ideal for fast, modern APIs. We recommend the right one after understanding your requirements.'],
+            ['Can you add AI features to my existing application?', 'Yes. We can integrate AI features such as chatbots, recommendations, text analysis and automation into your existing web application through APIs.'],
+            ['Can I hire a dedicated Python developer?', 'Yes. Our Python developers are available full-time, part-time or on an hourly basis.'],
+            ['How much does Python development cost?', 'It depends on the scope and features of your project. Share your requirements and we will send a free, detailed quote.'],
         ]],
     ],
     'works' => [
-        ['Ohtel', 'Python', 'Ohtel.webp', 'https://ohtelglobal.com/'],
-        ['Newhom', 'Python', 'newhome.webp', 'https://www.newhom.com.au/'],
+        // ['Ohtel', 'Python', 'Ohtel.webp', 'https://ohtelglobal.com/'],
+        ['Newhom', 'Python', 'newhome.webp', 'https://newhom.in/'],
     ],
 ])
 @endsection

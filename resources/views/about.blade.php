@@ -113,7 +113,7 @@
                 <span class="bb-about__shape" aria-hidden="true"></span>
                 <figure class="bb-about__img">
                     <img src="{{ asset('assets/frontend/img/about-briskbraintech-business.webp') }}"
-                        alt="about-briskbraintech-business" width="740" height="493" loading="lazy">
+                        alt="BriskBrain Technologies team working on web development projects" width="740" height="493" loading="lazy">
                 </figure>
                 <div class="bb-badge bb-badge--a">
                     <span class="bb-badge__icon"><i class="bi bi-award" aria-hidden="true"></i></span>

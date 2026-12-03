@@ -14,12 +14,12 @@
 
 @php
     $services = [
-        ['icon' => 'bi-palette2', 'title' => 'Website Designing', 'text' => 'We create a virtual identity for your successful business in the world wide web. With 14 years of experience in creating smart and trendy designs, we provide quality web design at affordable prices.'],
-        ['icon' => 'bi-code-slash', 'title' => 'Web Development', 'text' => 'Our team of professionals has considerable experience ranging from simple websites to complex portals. To engage users to your website right from the first halt, we develop a high-impact website design.'],
-        ['icon' => 'bi-phone', 'title' => 'Mobile App Developement', 'text' => 'We have a proven track record of creating an Android and iOS application for Bluetooth and Bluetooth low energy (BLE) devices. We build a smart application using iBeacon and Eddystone (UID, URI, TLM)'],
-        ['icon' => 'bi-people', 'title' => 'Hire Resources', 'text' => 'Hire our expertise developer with a ton of experience in their respective domain in PHP technologies like Yii, Laravel, CodeIgniter, Magento, WordPress, Restful Secure APIs development and Third Party APIs development.'],
-        ['icon' => 'bi-cpu', 'title' => 'Technical Skills & Expertise', 'text' => 'Our skills and expertise help us take up challenging projects and come out with flying colors. Our team is thoroughly versed with modern-day programming languages PHP Frameworks like Yii, CodeIgniter, Laravel and PHP OpenSouce CMS like Magento, WordPress and Open Cart.'],
-        ['icon' => 'bi-cart3', 'title' => 'E-Commerce Solution', 'text' => 'Avail The Perfect E-commerce Solution For An Increased Conversion Rate. We develop E-commerce Website Design And Development As Per The Latest And Futuristic Trends.'],
+        ['icon' => 'bi-palette2', 'title' => 'Website Design', 'text' => 'Responsive, modern websites that reflect your brand and turn visitors into customers. With 14 years of web design experience, we deliver quality design at affordable prices.'],
+        ['icon' => 'bi-code-slash', 'title' => 'Web Development', 'text' => 'From business websites to complex web portals and SaaS applications, we build fast, secure and scalable solutions using Laravel, PHP and Python.'],
+        ['icon' => 'bi-phone', 'title' => 'Mobile App Development', 'text' => 'Native and cross-platform Android and iOS apps, with a proven track record in Bluetooth and Bluetooth Low Energy (BLE) apps using iBeacon and Eddystone (UID, URI, TLM).'],
+        ['icon' => 'bi-people', 'title' => 'Hire Dedicated Developers', 'text' => 'Hire experienced Laravel, WordPress, Magento, CodeIgniter and Yii developers on a full-time, part-time or hourly basis, including secure REST API development and third-party API integration.'],
+        ['icon' => 'bi-cpu', 'title' => 'Technical Expertise', 'text' => 'Our team works with modern PHP frameworks such as Laravel, CodeIgniter and Yii, and open-source platforms such as WordPress, Magento, OpenCart and Shopify, to deliver complex projects on time.'],
+        ['icon' => 'bi-cart3', 'title' => 'eCommerce Development', 'text' => 'Conversion-focused online stores built on Magento, Shopify and WooCommerce, with secure payment gateways, fast checkout and easy store management.'],
     ];
 
     $expertise = [
@@ -66,9 +66,9 @@
     ];
 
     $portfolio = [
-        ['title' => 'Ledtronix', 'tech' => 'Magento', 'img' => 'ledtronix.webp', 'alt' => 'ledtronix', 'url' => 'https://ledtronix.co.za/', 'expand' => 'Expand Ledtronix project image', 'visit' => 'Visit Ledtronix website'],
-        ['title' => 'webcado-kunden', 'tech' => 'WordPress', 'img' => 'swiss.webp', 'alt' => 'swiss', 'url' => '#', 'expand' => 'Expand Swiss project image', 'visit' => 'Visit Swiss project website'],
-        ['title' => 'Nchealthhub', 'tech' => 'Laravel', 'img' => 'nclhealth.webp', 'alt' => 'nclhealth', 'url' => 'https://www.nchealthhub.com/', 'expand' => 'Expand Nchealthhub project image', 'visit' => 'Visit Nchealthhub website'],
+        ['title' => 'Celergen Swiss', 'tech' => 'Laravel', 'img' => 'celergen.webp', 'alt' => 'Celergen Swiss', 'url' => 'https://celergenswiss.com/', 'expand' => 'Expand Celergen Swiss project image', 'visit' => 'Visit Celergen Swiss website'],
+        ['title' => 'myk-go', 'tech' => 'Shopify', 'img' => 'myk-go.webp', 'alt' => 'myk-go', 'url' => 'https://myk-go.com/', 'expand' => 'Expand myk-go project image', 'visit' => 'Visit myk-go website'],
+        ['title' => 'Newhom', 'tech' => 'Python', 'img' => 'newhome.webp', 'alt' => 'Newhom', 'url' => 'https://newhom.in/', 'expand' => 'Expand Newhom project image', 'visit' => 'Visit Newhom website'],
     ];
 @endphp
 
@@ -112,18 +112,19 @@
                     <span>Website Designing</span><i aria-hidden="true"></i><span>Web Development</span><i aria-hidden="true"></i><span>Mobile Apps</span>
                 </p>
                 <h1 class="bb-hero__title bb-hero__item" style="--d:1">
-                    We are <span class="bb-grad-text">BriskBrain Technologies</span>
+                    Web Design &amp; <span class="bb-grad-text">Development Company</span>
                 </h1>
                 <p class="bb-hero__lead bb-hero__item" style="--d:2">
-                    BriskBrain Technologies is reliably serving worldwide customers for web design and development
-                    services with latest technologies, tools and skill set.
+                    BriskBrain Technologies builds fast, secure and scalable websites, eCommerce stores and mobile apps
+                    for startups and businesses worldwide. With 14 years of experience and 150+ projects delivered in
+                    Laravel, WordPress, Magento, Shopify and Python, we turn your ideas into products that perform.
                 </p>
                 <div class="bb-hero__actions bb-hero__item" style="--d:3">
                     <a href="#myModal" data-toggle="modal" class="bb-btn bb-btn--primary">
-                        Request an Enquiry <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                        Get a Free Quote <i class="bi bi-arrow-right" aria-hidden="true"></i>
                     </a>
                     <a href="{{ url('portfolio') }}" class="bb-btn bb-btn--ghost">
-                        Full Portfolio <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                        View Our Work <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
                     </a>
                 </div>
                 <div class="bb-hero__proof bb-hero__item" style="--d:4">
@@ -133,7 +134,7 @@
                         <img src="{{ asset('assets/frontend/img/profile_logo_24696770.jpg') }}" alt="" width="40" height="40">
                         <img src="{{ asset('assets/frontend/img/profile_logo_19399235.jpg') }}" alt="" width="40" height="40">
                     </div>
-                    <p><strong>Serving worldwide customers</strong><span>USA · Germany · Australia · India &amp; more</span></p>
+                    <p><strong>Trusted by clients worldwide</strong><span>USA · Germany · Australia · India &amp; more</span></p>
                 </div>
             </div>
 
@@ -145,16 +146,16 @@
                     <div class="bb-stage" data-stage>
                         <div class="bb-stage__slides">
                             <figure class="bb-slide is-active" data-eyebrow="Strategic Digital Solutions" data-title="Web Development">
-                                <img src="{{ asset('assets/frontend/img/web_vector.webp') }}" alt="web_vector"
+                                <img src="{{ asset('assets/frontend/img/web_vector.webp') }}" alt="Custom web development services by BriskBrain Technologies"
                                     fetchpriority="high" width="674" height="593">
                             </figure>
-                            <figure class="bb-slide bb-slide--stack" data-eyebrow="Widely Used" data-title="Niche Technology">
-                                <img src="{{ asset('assets/frontend/img/niche_vecor2.webp') }}" alt="niche_vecor2" width="874" height="121" decoding="async">
-                                <img src="{{ asset('assets/frontend/img/niche_vecor4_1.webp') }}" alt="niche_vecor4_1" width="597" height="122" decoding="async">
-                                <img src="{{ asset('assets/frontend/img/niche_vector1.webp') }}" alt="niche_vector1" width="887" height="167" decoding="async">
+                            <figure class="bb-slide bb-slide--stack" data-eyebrow="Widely Used" data-title="Niche Technologies">
+                                <img src="{{ asset('assets/frontend/img/niche_vecor2.webp') }}" alt="Web technologies we work with" width="874" height="121" decoding="async">
+                                <img src="{{ asset('assets/frontend/img/niche_vecor4_1.webp') }}" alt="Frameworks and CMS platforms we develop on" width="597" height="122" decoding="async">
+                                <img src="{{ asset('assets/frontend/img/niche_vector1.webp') }}" alt="Programming languages and tools we use" width="887" height="167" decoding="async">
                             </figure>
-                            <figure class="bb-slide" data-eyebrow="Few other area of work" data-title="Slot of Technology">
-                                <img src="{{ asset('assets/frontend/img/service_vector.webp') }}" alt="service_vector" width="875" height="557" decoding="async">
+                            <figure class="bb-slide" data-eyebrow="Other Areas of Expertise" data-title="More Technologies">
+                                <img src="{{ asset('assets/frontend/img/service_vector.webp') }}" alt="Other web and app development services" width="875" height="557" decoding="async">
                             </figure>
                         </div>
                         <div class="bb-stage__footer">
@@ -164,8 +165,8 @@
                             </div>
                             <div class="bb-stage__pager" role="group" aria-label="Hero slides">
                                 <button type="button" class="is-active" aria-label="Show Web Development"><span></span></button>
-                                <button type="button" aria-label="Show Niche Technology"><span></span></button>
-                                <button type="button" aria-label="Show Slot of Technology"><span></span></button>
+                                <button type="button" aria-label="Show Niche Technologies"><span></span></button>
+                                <button type="button" aria-label="Show More Technologies"><span></span></button>
                             </div>
                         </div>
                     </div>
@@ -185,7 +186,7 @@
         <div class="container">
             <div class="bb-head bb-head--center" data-reveal>
                 <p class="bb-eyebrow">Track record</p>
-                <h2>Our Work History</h2>
+                <h2>Proven Track Record</h2>
             </div>
             <div class="bb-process__wrap">
                 <span class="bb-process__line" data-reveal="draw" aria-hidden="true"></span>
@@ -215,7 +216,7 @@
         <div class="container">
             <div class="bb-head bb-head--center" data-reveal>
                 <p class="bb-eyebrow">What we do</p>
-                <h2>Our Skills</h2>
+                <h2>Our Web Development Services</h2>
             </div>
 
             <ul class="bb-services__grid">
@@ -242,7 +243,7 @@
                 <span class="bb-about__shape" aria-hidden="true"></span>
                 <figure class="bb-about__img">
                     <img src="{{ asset('assets/frontend/img/about-briskbraintech-business.webp') }}"
-                        alt="about-briskbraintech-business" width="740" height="493" loading="lazy">
+                        alt="BriskBrain Technologies team working on web development projects" width="740" height="493" loading="lazy">
                 </figure>
                 <div class="bb-badge bb-badge--a">
                     <span class="bb-badge__icon"><i class="bi bi-award" aria-hidden="true"></i></span>
@@ -256,11 +257,11 @@
 
             <div class="bb-about__copy" data-reveal="right">
                 <p class="bb-eyebrow">About BriskBrain</p>
-                <h2>Website and Mobile App Development service provider</h2>
-                <p>Our aim is to offer the cutting edge consulting and web development services to small businesses and
-                    startups which have been available only to medium and large organizations so far.</p>
-                <p>If you have a challenging product, application or service to build with a strong focus on quality,
-                    expert team and time to market, we can help you realize your vision.</p>
+                <h2>Your Trusted Partner for Website &amp; Mobile App Development</h2>
+                <p>We bring enterprise-quality web development and IT consulting to startups and small businesses,
+                    at a price that makes sense. No more choosing between quality and budget.</p>
+                <p>Whether you are launching a new product or scaling an existing platform, our expert team focuses on
+                    quality, clear communication and fast time to market to bring your vision to life.</p>
                 <a href="{{ url('about') }}" class="bb-btn bb-btn--primary" aria-label="Learn more about our development services">
                     Learn More <i class="bi bi-arrow-right" aria-hidden="true"></i>
                 </a>
@@ -273,7 +274,7 @@
         <div class="container">
             <div class="bb-head bb-head--center" data-reveal>
                 <p class="bb-eyebrow">Our expertise</p>
-                <h2>Core Expertise &amp; Technical Skills</h2>
+                <h2>Technologies We Master</h2>
             </div>
             <ul class="bb-expertise__grid">
                 @foreach ($expertise as $i => $skill)
@@ -297,7 +298,7 @@
         <div class="container">
             <div class="bb-head bb-head--center" data-reveal>
                 <p class="bb-eyebrow">Trusted by</p>
-                <h2>Valuable Clients</h2>
+                <h2>Brands That Trust Us</h2>
             </div>
         </div>
         <div class="bb-marquee" data-reveal>
@@ -323,7 +324,7 @@
         <div class="container">
             <div class="bb-head bb-head--center" data-reveal>
                 <p class="bb-eyebrow">Testimonials</p>
-                <h2>What Our Clients Say</h2>
+                <h2>Client Reviews &amp; Testimonials</h2>
             </div>
             <div data-reveal>
                 <ul class="bb-quotes owl-carousel">
@@ -352,9 +353,9 @@
             <div class="bb-head bb-head--split" data-reveal>
                 <div>
                     <p class="bb-eyebrow">Our portfolio</p>
-                    <h2>Latest from Our Lovely Work</h2>
+                    <h2>Our Recent Projects</h2>
                 </div>
-                <a href="{{ url('portfolio') }}" class="bb-link" aria-label="View our full portfolio of projects">Full Portfolio <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                <a href="{{ url('portfolio') }}" class="bb-link" aria-label="View our full portfolio of projects">View All Projects <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
             </div>
 
             <div class="bb-showcase" data-showcase data-reveal>
@@ -377,7 +378,7 @@
                     @foreach ($portfolio as $i => $item)
                         <div class="bb-showcase__panel{{ $i === 0 ? ' is-active' : '' }}" role="tabpanel"
                             id="bb-work-panel-{{ $i }}" aria-labelledby="bb-work-tab-{{ $i }}">
-                            <img src="{{ asset('assets/frontend/img/portfoliyo/' . $item['img']) }}" alt="{{ $item['alt'] }}"
+                            <img src="{{ asset('assets/frontend/img/portfoliyo/' . $item['img']) }}" alt="{{ $item['title'] }} – {{ $item['tech'] }} project by BriskBrain Technologies"
                                 width="1281" height="620" loading="lazy">
                             <div class="bb-showcase__meta">
                                 <div>
@@ -414,12 +415,12 @@
                     <path d="M0 60 C240 0 480 0 720 60 C960 120 1200 120 1440 60 C1680 0 1920 0 2160 60 C2400 120 2640 120 2880 60 V120 H0 Z" />
                 </svg>
                 <div>
-                    <h2>Have a challenging product, application or service to build?</h2>
-                    <p>We can help you realize your vision.</p>
+                    <h2>Have a project in mind? Let's build it together.</h2>
+                    <p>Tell us about your idea and get a free consultation and quote.</p>
                 </div>
                 <div class="bb-cta__actions">
                     <a href="#myModal" data-toggle="modal" class="bb-btn bb-btn--light">
-                        Request an Enquiry <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                        Get a Free Quote <i class="bi bi-arrow-right" aria-hidden="true"></i>
                     </a>
                     <a href="{{ url('contact') }}" class="bb-btn bb-btn--outline-light">Contact Us</a>
                 </div>

@@ -6,6 +6,7 @@
                ['type' => 'text',     'eyebrow', 'title', 'body' => [html paragraphs]]
                ['type' => 'list',     'eyebrow', 'title', 'items' => [html]]
                ['type' => 'features', 'eyebrow', 'title', 'items' => [[icon, title, text]]]
+               ['type' => 'faq',      'eyebrow', 'title', 'items' => [[question, answer]]]  (also output as FAQPage schema)
     $works   — related portfolio: [title, tech, img, url|null]
     Block copy is static, trusted HTML written in the page views.
 --}}
@@ -82,6 +83,30 @@
                                 </li>
                             @endforeach
                         </ul>
+                    @elseif ($block['type'] === 'faq')
+                        <div class="bb-head bb-head--center" data-reveal>
+                            <p class="bb-eyebrow">{{ $block['eyebrow'] ?? 'FAQ' }}</p>
+                            <h2>{{ $block['title'] }}</h2>
+                        </div>
+                        <div class="bb-faq">
+                            @foreach ($block['items'] as $item)
+                                <details class="bb-faq__item" data-reveal style="--i:{{ $loop->index % 6 }}" @if ($loop->first) open @endif>
+                                    <summary><h3>{{ $item[0] }}</h3><i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+                                    <p>{!! $item[1] !!}</p>
+                                </details>
+                            @endforeach
+                        </div>
+                        @push('schema')
+                            <script type="application/ld+json">{!! json_encode([
+                                '@context' => 'https://schema.org',
+                                '@type' => 'FAQPage',
+                                'mainEntity' => array_map(fn ($q) => [
+                                    '@type' => 'Question',
+                                    'name' => $q[0],
+                                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => strip_tags($q[1])],
+                                ], $block['items']),
+                            ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+                        @endpush
                     @endif
                 </div>
             @endforeach
@@ -104,7 +129,7 @@
                         @php $img = asset('assets/frontend/img/portfoliyo/' . $work[2]); @endphp
                         <li class="bb-work" data-reveal style="--i:{{ $loop->index % 3 }}">
                             <div class="bb-work__media">
-                                <img src="{{ $img }}" alt="{{ $work[0] }}" width="400" height="300" loading="lazy">
+                                <img src="{{ $img }}" alt="{{ $work[0] }} – {{ $work[1] }} project by BriskBrain Technologies" width="400" height="300" loading="lazy">
                                 <div class="bb-work__overlay">
                                     <a class="galleryItem bb-work__btn" href="{{ $img }}" aria-label="Expand {{ $work[0] }} project image"><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i></a>
                                     @if (!empty($work[3]))

@@ -41,6 +41,7 @@
                 <form name="contact-form" id="ContactForm" action="{{ route('contact.submit') }}"
                     enctype="multipart/form-data" method="post" class="bb-form">
                     @csrf
+                    @include('partials.spam-guard')
                     <div class="bb-form__grid">
                         <div class="bb-field">
                             <label for="cf-name">Your Name</label>

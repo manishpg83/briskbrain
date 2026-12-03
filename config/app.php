@@ -17,6 +17,9 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+    // Secret for the /clear-all-cache/{secret} URL (routes/web.php). Leave empty to disable it.
+    'cache_clear_secret' => env('CACHE_CLEAR_SECRET', ''),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment

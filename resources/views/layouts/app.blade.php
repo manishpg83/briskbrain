@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <title>@yield('title', 'BriskBrain')</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="@yield('robots', 'index, follow, max-image-preview:large')">
     {{-- <meta name="csrf-token" content="{{ csrf_token() }}"> --}}
     <meta name="title" content="@yield('meta-title', 'BriskBrain')">
     <meta name="description" content="@yield('meta-description', 'BriskBrain.')">
@@ -17,17 +17,22 @@
     <meta property="og:description" content="@yield('og-description', 'BriskBrain.')" />
     <meta property="og:url" content="@yield('og-url', url()->current())" />
     <meta property="og:site_name" content="@yield('og-site-name', 'BriskBrain')" />
-    <meta property="og:image" content="@yield('og-image', asset('images/logo/1707390152.png'))">
+    <meta property="og:image" content="@yield('og-image', asset('assets/frontend/img/og-briskbrain.jpg'))">
+    <meta property="og:image:alt" content="@yield('og-title', 'BriskBrain Technologies')">
     <meta property="og:type" content="@yield('og-type', 'website')" />
 
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@BriskBrain2" />
     <meta name="twitter:title" content="@yield('og-title', 'BriskBrain')" />
     <meta name="twitter:description" content="@yield('og-description', 'BriskBrain.')" />
-    <meta name="twitter:image:src" content="@yield('og-image', asset('images/logo/1707390152.png'))">
+    <meta name="twitter:image" content="@yield('og-image', asset('assets/frontend/img/og-briskbrain.jpg'))">
     
     <!-- Google SEO Canonical Link -->
     <link rel="canonical" href="{{ trim($__env->yieldContent('canonical')) ?: url()->current() }}" />
+
+    @include('partials.schema-organization')
+    @stack('schema')
 
     <!-- <link rel="icon" href="{{ asset('assets/frontend/img/favicon.png') }}" type="image/png" />  -->
     <link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">

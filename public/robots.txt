@@ -1,2 +1,8 @@
 User-agent: *
-Disallow:
+Disallow: /admin
+Disallow: /login
+Disallow: /register
+Disallow: /password/
+Disallow: /widget-demo
+
+Sitemap: https://www.briskbraintech.com/sitemap.xml

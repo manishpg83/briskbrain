@@ -17,25 +17,34 @@
     'hero' => [
         'title' => '',
         'highlight' => 'CodeIgniter',
-        'titleEnd' => 'Framework Development',
-        'lead' => 'Immaculate, quick and secure web application development services across the globe.',
+        'titleEnd' => 'Development Company',
+        'lead' => 'Lightweight, fast and secure CodeIgniter web applications, built and maintained by an experienced PHP team.',
     ],
     'blocks' => [
-        ['type' => 'text', 'eyebrow' => 'Why BriskBrain', 'title' => 'Why Choose BriskBrain for Codeigniter Development?', 'body' => [
-            'BriskBrain Technologies is known as the prestigious CodeIgniter development company in India. We have a name in providing immaculate, quick and secure web application development services across the globe. There is a team of highly talented CodeIgniter developers with upto 8 years of experience who have created a number of dynamic, visually attractive and feature rich web and enterprise applications.',
-            'BriskBrain Technologies provide CodeIgniter development service across the globe. You can hire CodeIgniter developer from BriskBrain on full time, part time or hourly basis for your web application based project. We have served clients in more than 10 countries and have never failed in giving on time delivery with 100% clients satisfaction.',
-            'We are accessible via nearly every source on the Internet 24/7, including Email, phone and IM so clients can connect our team at their comfortable time and it improves the productivity and reduces the complexity of projects. To contact our support and CodeIgniter development team or to discuss our services, please contact us at <a href="mailto:contact@briskbraintech.com" class="siteurl" target="_blank">contact@briskbraintech.com</a>.',
+        ['type' => 'text', 'eyebrow' => 'Overview', 'title' => 'CodeIgniter Development Services', 'body' => [
+            'BriskBrain Technologies is a <b>CodeIgniter development company</b> in Ahmedabad, India. Our developers build fast, secure web applications, portals and APIs on CodeIgniter 3 and CodeIgniter 4 for clients in more than 10 countries.',
+            'CodeIgniter is a lightweight PHP framework, ideal for applications that need to be quick to build and quick to load. We also maintain and upgrade existing CodeIgniter projects, including moving older CodeIgniter 3 applications to CodeIgniter 4.',
+            'You can hire our CodeIgniter developers full-time, part-time or by the hour. Reach our team by email at <a href="mailto:hello@briskbraintech.com">hello@briskbraintech.com</a>, by phone or on WhatsApp.',
         ]],
-        ['type' => 'list', 'eyebrow' => 'Features', 'title' => 'Important Features Of Codeigniter Development Framework', 'items' => [
-            'Open Source', 'Light weight', 'Modular codebase', 'Customization ready admin interface', 'Robust and scalable',
-            'Easy programming without restrictive rules of coding', 'Role-based access control for user management',
-            'UI based module builder', 'XSS filtering and security', 'Easy to debug', 'Search engine friendly URLs', 'XML-RPC library',
+        ['type' => 'list', 'eyebrow' => 'Our services', 'title' => 'Our CodeIgniter Development Services', 'items' => [
+            'Custom Web Applications', 'CodeIgniter 4 Development', 'CodeIgniter 3 to 4 Upgrade', 'REST API Development',
+            'Admin Panels & CRM', 'eCommerce Development', 'Third-Party Integration', 'Maintenance & Support',
+        ]],
+        ['type' => 'list', 'eyebrow' => 'Why CodeIgniter', 'title' => 'Why Choose CodeIgniter for Your Web Application', 'items' => [
+            'Open source and lightweight', 'Fast performance', 'Modular, easy-to-maintain codebase', 'Built-in XSS and CSRF security',
+            'Search-engine-friendly URLs', 'Easy to debug and extend', 'Role-based access control', 'Quick development time',
+        ]],
+        ['type' => 'faq', 'title' => 'CodeIgniter Development FAQs', 'items' => [
+            ['Is CodeIgniter still a good choice today?', 'Yes, for many projects. CodeIgniter 4 is actively maintained, fast and simple, which makes it a good fit for small to medium applications and APIs that need quick delivery.'],
+            ['Can you upgrade my CodeIgniter 3 application to CodeIgniter 4?', 'Yes. We migrate your code, database and features to CodeIgniter 4 and test everything, so your application runs on a supported, secure version.'],
+            ['Can I hire a dedicated CodeIgniter developer?', 'Yes. Our CodeIgniter developers are available full-time, part-time or on an hourly basis.'],
+            ['Do you maintain existing CodeIgniter projects built by others?', 'Yes. We review the existing code, fix bugs, improve security and add new features to applications built by other developers.'],
         ]],
     ],
     'works' => [
-        ['Fornebu Pizza', 'CodeIgniter', 'fornebu-pizza.webp', 'https://fornebu.pizza/'],
+        ['Fornebu Pizza', 'CodeIgniter', 'fornebu-pizza.webp', 'https://fornebu.pizza.no/'],
         ['Vocalegalglobal', 'CodeIgniter', 'Vocalegalglobal.webp', 'https://www.vocalegalglobal.com/'],
-        ['Plasticblades and scraperite', 'CodeIgniter / Magento', 'plasticblades.webp', 'https://resellers.scraperite.com/plasticblades/'],
+        // ['Plasticblades and scraperite', 'CodeIgniter / Magento', 'plasticblades.webp', 'https://resellers.scraperite.com/plasticblades/'],
     ],
 ])
 @endsection

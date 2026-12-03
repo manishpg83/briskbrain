@@ -27,41 +27,42 @@
 
     // [title, technology label, image, live url|null, filter keys]
     $works = [
-        ['Deliverywale', 'Laravel', 'deliverywale.webp', 'https://deliverywale.co.in/', ['laravel']],
+        ['Deliverywale', 'Laravel', 'deliverywale.webp', '#', ['laravel']],
         ['Khello', 'Laravel', 'khello.webp', 'https://khello.com.au/', ['laravel']],
         ['Celergen Swiss', 'Laravel', 'celergen.webp', 'https://celergenswiss.com/', ['laravel']],
         ['Swiss Caviarlieri', 'Laravel', 'caviarlieri.webp', 'http://51.21.188.137/', ['laravel']],
-        ['Klotho', 'Laravel', 'klotho.webp', 'http://13.61.248.76/', ['laravel']],
-        ['Viscap', 'WordPress', 'viscap.webp', 'https://www.viscap-cs.com/', ['wordpress']],
+        // ['Klotho', 'Laravel', 'klotho.webp', 'http://13.61.248.76/', ['laravel']],
+        ['Viscap', 'Web Design', 'viscap.webp', 'https://www.viscap-cs.com/', ['webdesign']],
+        ['Wellra', 'Web Design', 'wellra.webp', 'https://wellrajuicer.com/', ['webdesign']],
         ['Digialch', 'WordPress', 'digialch.webp', 'https://digialch.com/', ['wordpress']],
         ['G4gift', 'WordPress', 'g4gift.webp', 'https://g4gift.in/', ['wordpress']],
         ['Princetoncryo', 'Magento', 'PrincetonCryo.webp', 'https://princetoncryo.com/', ['magento']],
         ['Ledtronix', 'Shopify', 'ledtronixx.webp', 'https://ledtronix.co.za/', ['shopify']],
+        ['myk-go', 'Shopify', 'myk-go.webp', 'https://myk-go.com/', ['shopify']],
         ['Shopdap', 'Magento', 'shopdap.webp', 'https://www.shopdap.com/', ['magento']],
-        ['Trackie', 'Yii/Yii2', 'Trackie.webp', 'https://futuera.mytrackie.com/', ['yii']],
-        ['webcado-kunden', 'WordPress', 'swiss.webp', 'https://webcado-kunden.de/', ['wordpress']],
+        // ['Trackie', 'Yii/Yii2', 'Trackie.webp', 'https://futuera.mytrackie.com/', ['yii']],
+        // ['webcado-kunden', 'WordPress', 'swiss.webp', 'https://webcado-kunden.de/', ['wordpress']],
         ['Linksupply', 'WordPress', 'linksupply.webp', 'https://linksupply.ie/', ['wordpress']],
-        ['Maximumpaidsurveys', 'WordPress', 'Maximumpaidsurveys.webp', 'https://maximumpaidsurveys.com/', ['wordpress']],
+        // ['Maximumpaidsurveys', 'WordPress', 'Maximumpaidsurveys.webp', 'https://maximumpaidsurveys.com/', ['wordpress']],
         ['Fanous', 'Magento', 'Fanous.webp', 'https://fanous.com/', ['magento']],
         ['ScanUrl', 'PHP', 'ScanURL.webp', 'https://scanurl.net/', ['php']],
-        ['Clickwik', 'Laravel', 'clickwik.webp', 'https://clickwik.in/', ['laravel']],
+        // ['Clickwik', 'Laravel', 'clickwik.webp', 'https://clickwik.in/', ['laravel']],
         ['Nchealthhub', 'Laravel', 'nclhealth.webp', 'https://www.nchealthhub.com/', ['laravel']],
         ['Crowdreviews', 'Yii/Yii2', 'Crowdreviews.webp', 'https://www.crowdreviews.com/', ['yii']],
-        ['Fornebu Pizza', 'CodeIgniter', 'fornebu-pizza.webp', 'https://fornebu.pizza/', ['codeigniter']],
+        ['Fornebu Pizza', 'CodeIgniter', 'fornebu-pizza.webp', 'https://fornebu.pizza.no/', ['codeigniter']],
         ['Vocalegalglobal', 'CodeIgniter', 'Vocalegalglobal.webp', 'https://www.vocalegalglobal.com/', ['codeigniter']],
         ['Niceg', 'Shopify', 'Niceg.webp', 'https://www.niceg.com/', ['shopify']],
-        ['Plasticblades and scraperite', 'CodeIgniter / Magento', 'plasticblades.webp', 'https://resellers.scraperite.com/plasticblades/', ['codeigniter', 'magento']],
+        // ['Plasticblades and scraperite', 'CodeIgniter / Magento', 'plasticblades.webp', 'https://resellers.scraperite.com/plasticblades/', ['codeigniter', 'magento']],
         ['Royalwholesalecandy', 'Magento', 'royalwholesalecandy.webp', 'https://royalwholesalecandy.com/', ['magento']],
         ['Snaggletoothstudio', 'Magento', 'Snaggletoothstudio.webp', 'https://snaggletoothstudios.com/', ['magento']],
-        ['Ledtronix', 'Magento', 'ledtronix.webp', 'https://ledtronix.co.za/', ['magento']],
         ['Eaprincipals', 'WordPress', 'Eaprincipals.webp', 'https://eaprincipals.com/', ['wordpress']],
         ['Custom Plugin Frontend', 'WordPress', 'cutom_plugin_frontend.webp', null, ['wordpress']],
         ['Asset Tracking Management', 'Laravel', 'Assets-Management.webp', null, ['laravel']],
         ['Custom Plugin Backend', 'WordPress', 'cutom_plugin_backend.webp', null, ['wordpress']],
         ['Vissco', 'Shopify', 'vissco.webp', 'https://www.vissconext.com/', ['webdesign', 'shopify']],
         ['DrWeiss', 'WordPress', 'weiss.webp', 'https://www.drweiss.com/', ['wordpress']],
-        ['Ohtel', 'Python', 'ohtel.png', 'https://www.ohtel.in/', ['python']],
-        ['Newhom', 'Python', 'newhome.webp', 'https://www.newhom.com.au/', ['python']],
+        // ['Ohtel', 'Python', 'ohtel.png', 'https://www.ohtel.in/', ['python']],
+        ['Newhom', 'Python', 'newhome.webp', 'https://newhom.in/', ['python']],
     ];
 
     $counts = array_count_values(array_merge(...array_column($works, 4)));
@@ -105,7 +106,7 @@
                     @php $img = asset('assets/frontend/img/portfoliyo/' . $work[2]); @endphp
                     <li class="bb-work" data-reveal data-cats="{{ implode(' ', $work[4]) }}" style="--i:{{ $loop->index % 3 }}">
                         <div class="bb-work__media">
-                            <img src="{{ $img }}" alt="{{ $work[0] }}" width="400" height="300" loading="lazy">
+                            <img src="{{ $img }}" alt="{{ $work[0] }} – {{ $work[1] }} project by BriskBrain Technologies" width="400" height="300" loading="lazy">
                             <div class="bb-work__overlay">
                                 <a class="galleryItem bb-work__btn" href="{{ $img }}" aria-label="Expand {{ $work[0] }} project image"><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i></a>
                                 @if ($work[3])

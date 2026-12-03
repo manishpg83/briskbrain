@@ -1,8 +1,8 @@
 @extends('layouts.app')
 @section('title', $viewblogs->name . ' - BriskBrain Technologies')
 @section('meta-title', $viewblogs->meta_title . ' - BriskBrain Technologies')
-@section('meta-description', $viewblogs->meta_description . ' - BriskBrain Technologies')
-@section('meta-keywords', $viewblogs->meta_keywords . ' - BriskBrain Technologies')
+@section('meta-description', $viewblogs->meta_description)
+@section('meta-keywords', $viewblogs->meta_keywords)
 
 @section('og-title', $viewblogs->meta_title)
 @section('og-description', $viewblogs->meta_description)
@@ -11,6 +11,21 @@
 @section('og-type', 'article')
 @section('og-locale', 'en_US')
 @section('og-image', asset(ltrim($viewblogs->image, '/')))
+
+@push('schema')
+    <script type="application/ld+json">{!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'BlogPosting',
+        'headline' => $viewblogs->name,
+        'description' => $viewblogs->meta_description,
+        'image' => asset(ltrim($viewblogs->image, '/')),
+        'datePublished' => optional($viewblogs->created_at)->toIso8601String(),
+        'dateModified' => optional($viewblogs->updated_at ?? $viewblogs->created_at)->toIso8601String(),
+        'mainEntityOfPage' => url()->current(),
+        'author' => ['@type' => 'Organization', 'name' => 'BriskBrain Technologies', 'url' => url('/')],
+        'publisher' => ['@id' => url('/') . '/#organization'],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+@endpush
 
 @section('content')
 @php
@@ -78,6 +93,7 @@
                         <h3>Leave a comment</h3>
                         <form method="post" action="{{ route('comments.store') }}" class="bb-form">
                             @csrf
+                            @include('partials.spam-guard')
                             <div class="bb-form__grid">
                                 @if (!auth()->check())
                                     <div class="bb-field">

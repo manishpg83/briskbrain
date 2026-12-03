@@ -55,3 +55,19 @@
         </div>
     </div>
 </section>
+
+{{-- Breadcrumb structured data, built from the same $crumbs as the visible trail --}}
+@push('schema')
+    @php
+        $bbCrumbItems = [];
+        foreach (array_keys($crumbs) as $i => $label) {
+            $bbCrumbItems[] = array_filter([
+                '@type' => 'ListItem',
+                'position' => $i + 1,
+                'name' => $label,
+                'item' => $crumbs[$label] ?: url()->current(),
+            ]);
+        }
+    @endphp
+    <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $bbCrumbItems], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+@endpush

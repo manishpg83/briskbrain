@@ -17,25 +17,37 @@
     'hero' => [
         'title' => '',
         'highlight' => 'Magento',
-        'titleEnd' => 'Ecommerce Development',
-        'lead' => 'Expert Magento developers and designers delivering successful Magento web solutions.',
+        'titleEnd' => 'Development Company',
+        'lead' => 'Fast, secure and conversion-focused Magento 2 stores, extensions and migrations from an experienced eCommerce team.',
     ],
     'blocks' => [
-        ['type' => 'text', 'title' => 'Magento Development Company', 'body' => [
-            'BriskBrain is the best Magento Development Company India having expert Magento developers and designers. As a Magento Development service provider, we are expert in website design and e-commerce website development. We are the top rated company for Magento Development in India. Magento is an opensource eCommerce CMS for developing e-commerce websites. Magento is the most advanced eCommerce CMS platforms.',
-            'We have a proven track record in delivering successful Magento Web solutions. We are having our development center in USA, UK, UAE, Netherland and Germany. Web Development India being the best Magento Development Company in India go the extra mile to understand your business requirements and give you the best solution.',
-            'We have been working with Magento Platform for various small, medium or large projects/website. We are compatible to work full time, part time, hourly rate and even on a fixed cost project basis. We are very experienced to develop e-commerce website based on Magento Platform.',
+        ['type' => 'text', 'eyebrow' => 'Overview', 'title' => 'Magento eCommerce Development Services', 'body' => [
+            'BriskBrain Technologies is a <b>Magento development company</b> in Ahmedabad, India, helping online retailers build and grow their stores on Magento 2 (Adobe Commerce). We design, develop and optimise Magento stores for small, medium and large businesses, from a single storefront to complex multi-store and B2B setups.',
+            'Our Magento developers handle everything from theme customisation and custom extensions to payment and shipping integrations, Magento 1 to Magento 2 migration and speed optimisation. You can work with us on a fixed-price project or hire our developers full-time, part-time or by the hour.',
         ]],
-        ['type' => 'list', 'eyebrow' => 'Our services', 'title' => 'Magento Development Company India', 'items' => [
-            'Magento Website Development', 'Magento 2.0 Development', 'E-commerce Website Development', 'Magento Upgrade to 2.0',
-            'Magento Extension Development', 'PSD To Magento Development', 'Magento E-commerce Website Speed Optimization',
+        ['type' => 'list', 'eyebrow' => 'Our services', 'title' => 'Our Magento Development Services', 'items' => [
+            'Magento Store Development', 'Magento 2 Development', 'Custom Theme Design', 'Magento Extension Development',
+            'Magento 1 to Magento 2 Migration', 'Magento Upgrades', 'Payment & Shipping Integration', 'Speed Optimization',
+            'Multi-Store & B2B Setup', 'Maintenance & Support',
+        ]],
+        ['type' => 'features', 'eyebrow' => 'Why BriskBrain', 'title' => 'Why Choose BriskBrain for Magento Development', 'items' => [
+            ['bi-cart-check', 'eCommerce Experience', 'We have built and maintained Magento stores across fashion, electronics, food, automotive and industrial products.'],
+            ['bi-speedometer2', 'Performance First', 'Faster stores sell more. We optimise caching, images and code for quick page loads and smooth checkout.'],
+            ['bi-puzzle', 'Custom Extensions', 'When an off-the-shelf extension does not fit, we build one that matches exactly how your business works.'],
+            ['bi-headset', 'Reliable Support', 'Security patches, upgrades and fixes, handled quickly so your store keeps selling.'],
+        ]],
+        ['type' => 'faq', 'title' => 'Magento Development FAQs', 'items' => [
+            ['How long does it take to build a Magento store?', 'A standard Magento 2 store usually takes 6 to 12 weeks, depending on design, product count and integrations. Custom B2B or multi-store projects take longer. We give you a clear timeline with your quote.'],
+            ['Can you migrate my store from Magento 1 to Magento 2?', 'Yes. We migrate your products, customers, orders and settings to Magento 2, rebuild the theme and replace old extensions, keeping SEO rankings safe with proper redirects.'],
+            ['Can you make my Magento store faster?', 'Yes. We audit your store and improve caching, images, code and server setup. Speed optimisation often improves both rankings and conversions.'],
+            ['Do you develop custom Magento extensions?', 'Yes. We build custom Magento 2 extensions for features such as pricing rules, ERP and CRM integration, shipping logic and custom checkout steps.'],
         ]],
     ],
     'works' => [
         ['Royalwholesalecandy', 'Magento', 'royalwholesalecandy.webp', 'https://royalwholesalecandy.com/'],
         ['Shopdap', 'Magento', 'shopdap.webp', 'https://www.shopdap.com/'],
         ['Snaggletoothstudio', 'Magento', 'Snaggletoothstudio.webp', 'https://snaggletoothstudios.com/'],
-        ['Plasticblades and scraperite', 'CodeIgniter / Magento', 'plasticblades.webp', 'https://resellers.scraperite.com/plasticblades/'],
+        // ['Plasticblades and scraperite', 'CodeIgniter / Magento', 'plasticblades.webp', 'https://resellers.scraperite.com/plasticblades/'],
         ['Princetoncryo', 'Magento', 'PrincetonCryo.webp', 'https://princetoncryo.com/'],
         ['Fanous', 'Magento', 'Fanous.webp', 'https://fanous.com/'],
         ['Ledtronix', 'Magento', 'ledtronix.webp', 'https://ledtronix.co.za/'],

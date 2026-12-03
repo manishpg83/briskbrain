@@ -19,6 +19,7 @@
                 </button>
                 <form method="post" action="{{ route('comments.store') }}" class="bb-form bb-replyform" hidden>
                     @csrf
+                    @include('partials.spam-guard')
                     @if (!auth()->check())
                         <div class="bb-form__grid">
                             <div class="bb-field">

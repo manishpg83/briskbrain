@@ -1,5 +1,6 @@
 @extends('layouts.app')
 @section('title', $title)
+@section('robots', 'noindex, follow')
 @section('meta-title', $metaTitle)
 @section('meta-description', $metaDescription)
 @section('content')

@@ -21,6 +21,13 @@ return [
         'scheme' => 'https',
     ],
 
+    // WhatsApp alerts for contact and quote forms (HomeController::sendMessageApi)
+    'instamessage' => [
+        'token' => env('INSTAMESSAGE_TOKEN'),
+        'instance_id' => env('INSTAMESSAGE_INSTANCE_ID'),
+        'to' => env('INSTAMESSAGE_TO'),
+    ],
+
     'postmark' => [
         'token' => env('POSTMARK_TOKEN'),
     ],

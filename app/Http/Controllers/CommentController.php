@@ -12,19 +12,20 @@ class CommentController extends Controller
 {
     public function store(Request $request)
     {
-        $input = $request->all();
-
-        $request->validate([
-            'body' => 'required',
-            'name' => 'nullable',
-            'email' => 'nullable|email',
+        $input = $request->validate([
+            'body' => 'required|string|max:3000',
+            'name' => 'nullable|string|max:100',
+            'email' => 'nullable|email:rfc|max:150',
+            'post_id' => 'required|integer|exists:posts,id',
+            'parent_id' => 'nullable|integer|exists:comments,id',
         ]);
 
-        if (auth()->check()) {
-            $input['user_id'] = auth()->user()->id;
-        } else {
-            $input['user_id'] = null;
+        // Links are the main payload of comment spam
+        if (preg_match_all('~https?://|www\.~i', $input['body']) > 1) {
+            return back()->with('message', 'Your comment has been added!');
         }
+
+        $input['user_id'] = auth()->check() ? auth()->user()->id : null;
 
         // Save the comment
         $comment = Comment::create($input);
@@ -36,6 +37,3 @@ class CommentController extends Controller
         return back()->with('message', 'Your comment has been added!');
     }
 }
-
-
-

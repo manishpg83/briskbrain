@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Frontend\FrontendController;
 use App\Http\Controllers\Admin\PageMetadataController;
+use App\Http\Middleware\BlockFormSpam;
 
 
 
@@ -20,21 +21,23 @@ Route::get('/widget-demo', function () {
     return view('widget-demo');
 });
 
+// Clears all caches on hosting without SSH. Disabled unless CACHE_CLEAR_SECRET is set in .env.
+// Reads the secret through config(), because env() returns null once config is cached.
 Route::get('/clear-all-cache/{secret}', function ($secret) {
-    if ($secret !== env('CACHE_CLEAR_SECRET')) {
+    $expected = (string) config('app.cache_clear_secret');
+    if ($expected === '' || ! hash_equals($expected, $secret)) {
         abort(403, 'Unauthorized.');
     }
 
     Artisan::call('optimize:clear');
     return response('✅ All caches cleared.', 200);
 });
-Route::post('/submit-form', [HomeController::class, 'submitForm'])->name('submit.form');
+Route::post('/submit-form', [HomeController::class, 'submitForm'])->middleware('throttle:5,1')->name('submit.form');
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
-Route::get('/clear-config-cache', [HomeController::class, 'clearConfigCache']);
 Route::get('/about', [HomeController::class, 'about'])->name('about');
 Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
 Route::get('/thankyou', [HomeController::class, 'thankyou'])->name('thankyou');
-Route::post('/contact', [HomeController::class, 'sendEmail'])->name('contact.submit');
+Route::post('/contact', [HomeController::class, 'sendEmail'])->middleware(['throttle:5,1', BlockFormSpam::class.':/thankyou'])->name('contact.submit');
 Route::get('/portfolio', [HomeController::class, 'portfolio'])->name('portfolio');
 Route::get('/services', [HomeController::class, 'service'])->name('services');
 Route::get('/yii-yii2-development', [HomeController::class, 'Yii'])->name('yii-yii2-development');
@@ -54,7 +57,7 @@ Route::get('/blog', [FrontendController::class, 'blog'])->name('blog');
 Route::get('/blogsingle/{slug}', [FrontendController::class, 'blogsingle'])->name('blogsingle');
 
 //For Comments
-Route::post('comments', [CommentController::class, 'store'])->name('comments.store');
+Route::post('comments', [CommentController::class, 'store'])->middleware(['throttle:5,1', BlockFormSpam::class])->name('comments.store');
 
 Route::prefix('admin')->middleware('auth', 'isAdmin')->group(function () {
 

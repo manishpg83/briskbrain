@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use App\Mail\UserQuoteRequest;
 use App\Mail\ContactFormSubmitted;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 
@@ -40,14 +41,6 @@ class HomeController extends Controller
         \Illuminate\Support\Facades\Artisan::call('view:cache');
 
         return '✅ Website optimized! Config, routes, and views are now cached for performance.';
-    }
-
-    public function clearConfigCache()
-    {
-        // Clear the configuration cache
-        Artisan::call('config:cache');
-
-        return 'Configuration cache cleared!';
     }
 
 
@@ -107,8 +100,8 @@ class HomeController extends Controller
         $this->sendMessageApi($validatedData, $subject);
         $routeName = Route::currentRouteName();
         $pageMetadata = PageMetadata::where('page_name', $routeName)->first();
-        $title = $pageMetadata ? $pageMetadata->title : "contact|Briksbrain";
-        $metaTitle = $pageMetadata ? $pageMetadata->meta_title : "Briksbrain";
+        $title = $pageMetadata ? $pageMetadata->title : "Contact | BriskBrain Technologies";
+        $metaTitle = $pageMetadata ? $pageMetadata->meta_title : "BriskBrain Technologies";
         $metaDescription = $pageMetadata ? $pageMetadata->meta_description : "Learn more about our high-end and cost-effective website development services at BriskBrain.";
         $resentpost = Post::orderBy('created_at', 'DESC')->get()->take(4);
         return redirect('/thankyou');
@@ -126,17 +119,17 @@ class HomeController extends Controller
 
     public function sendEmail(Request $request)
     {
-        Mail::to('hello@briskbraintech.com')->send(new ContactFormSubmitted($request->all()));
-        $this->sendMessageApi($request->all(), 'Contact Form Submission');
-        $resentpost = Post::orderBy('created_at', 'DESC')->get()->take(4);
-        $routeName = Route::currentRouteName();
-        $pageMetadata = PageMetadata::where('page_name', $routeName)->first();
-        $title = $pageMetadata ? $pageMetadata->title : "contact|Briksbrain";
-        $metaTitle = $pageMetadata ? $pageMetadata->meta_title : "Briksbrain";
-        $metaDescription = $pageMetadata ? $pageMetadata->meta_description : "Learn more about our high-end and cost-effective website development services at BriskBrain.";
+        // Only validated fields are emailed and forwarded; anything else a bot posts is dropped.
+        $formData = $request->validate([
+            'name' => 'required|string|max:100',
+            'email' => 'required|email:rfc|max:150',
+            'contact' => 'required|string|max:30|regex:/^[0-9+()\-\s.]+$/',
+            'subject' => 'required|string|max:150',
+            'message' => 'nullable|string|max:5000',
+        ]) + ['message' => null];
 
-        view()->share('metaTitle', $metaTitle);
-        view()->share('metaDescription', $metaDescription);
+        Mail::to('hello@briskbraintech.com')->send(new ContactFormSubmitted($formData));
+        $this->sendMessageApi($formData, 'Contact Form Submission');
 
         return redirect('/thankyou');
         // return redirect()->route('thankyou');
@@ -270,52 +263,46 @@ class HomeController extends Controller
         }
     }
 
-    private function sendMessageApi($validatedData, $subject)
+    /**
+     * Sends a WhatsApp alert with the submitted form details through instamessage.in.
+     * Credentials live in .env (see config/services.php 'instamessage'). Alerts are
+     * skipped when the token is missing, and any failure is only logged so a broken
+     * alert never stops a form submission.
+     */
+    private function sendMessageApi(array $validatedData, string $subject): void
     {
-        
-        $curl = curl_init();
+        $config = config('services.instamessage');
+
+        if (empty($config['token']) || empty($config['instance_id']) || empty($config['to'])) {
+            Log::warning('Whatsapp API skipped: INSTAMESSAGE_* settings are missing in .env');
+            return;
+        }
+
         $message = $subject . ":\n\n";
         foreach ($validatedData as $key => $value) {
-            if ($key === '_token') {
+            if ($key === '_token' || $value === null || $value === '') {
                 continue;
             }
-            $message .= ucfirst($key) . ": " . $value . "\n";
+            $message .= ucfirst($key) . ': ' . (is_scalar($value) ? $value : json_encode($value)) . "\n";
         }
-        //echo $message;exit; _token
 
-        curl_setopt_array($curl, [
-            CURLOPT_URL => 'https://instamessage.in/api/v1/messages/send',
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_TIMEOUT => 30,
-            CURLOPT_POST => true,
-            CURLOPT_POSTFIELDS => json_encode([
-                'instance_id' => 'ebf2cdfe-bdf0-4d53-b9c5-43580491e790',
-                'to' => '919428889935',
-                'message' => 'test test',
-            ]),
-            CURLOPT_HTTPHEADER => [
-                'Content-Type: application/json',
-                'Accept: application/json',
-                'Authorization: Bearer qi4U2yjXnTrWGpigGexwSmVrNIO4GqDY',
-            ],
-        ]);
+        try {
+            $response = Http::withToken($config['token'])
+                ->acceptJson()
+                ->timeout(15)
+                ->post('https://instamessage.in/api/v1/messages/send', [
+                    'instance_id' => $config['instance_id'],
+                    'to' => $config['to'],
+                    'message' => $message,
+                ]);
 
-        $response = curl_exec($curl);
-        $res = '';
-        if ($response === false) {
-            // Couldn't reach the API at all (DNS, timeout, SSL, ...).
-            $res = 'Connection error: ' . curl_error($curl);
-        } else {
-            $status = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-            $data = json_decode($response, true);
-
-            if ($status === 200 && ! empty($data['success'])) {
-                $res = 'Sent! Message ID: ' . $data['message_id'];
+            if ($response->successful() && $response->json('success')) {
+                Log::info('Whatsapp API Response: Sent! Message ID: ' . $response->json('message_id'));
             } else {
-                $res = "Failed (HTTP $status): " . ($data['error'] ?? $response);
+                Log::warning('Whatsapp API Response: Failed (HTTP ' . $response->status() . '): ' . ($response->json('error') ?? $response->body()));
             }
+        } catch (\Throwable $e) {
+            Log::warning('Whatsapp API Response: Connection error: ' . $e->getMessage());
         }
-        $res = "Whatsapp API Response: " . $res; 
-        Log::info($res);
     }
 }
