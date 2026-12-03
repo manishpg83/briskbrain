@@ -49,7 +49,7 @@
         // ['Clickwik', 'Laravel', 'clickwik.webp', 'https://clickwik.in/', ['laravel']],
         ['Nchealthhub', 'Laravel', 'nclhealth.webp', 'https://www.nchealthhub.com/', ['laravel']],
         ['Crowdreviews', 'Yii/Yii2', 'Crowdreviews.webp', 'https://www.crowdreviews.com/', ['yii']],
-        ['Fornebu Pizza', 'CodeIgniter', 'fornebu-pizza.webp', 'https://fornebu.pizza.no/', ['codeigniter']],
+        ['Fornebu Pizza', 'CodeIgniter', 'fornebu-pizza.webp', 'https://fornebu.pizza/', ['codeigniter']],
         ['Vocalegalglobal', 'CodeIgniter', 'Vocalegalglobal.webp', 'https://www.vocalegalglobal.com/', ['codeigniter']],
         ['Niceg', 'Shopify', 'Niceg.webp', 'https://www.niceg.com/', ['shopify']],
         // ['Plasticblades and scraperite', 'CodeIgniter / Magento', 'plasticblades.webp', 'https://resellers.scraperite.com/plasticblades/', ['codeigniter', 'magento']],
