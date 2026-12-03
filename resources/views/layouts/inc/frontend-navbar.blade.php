@@ -108,7 +108,7 @@
                         </li>
                     </ul>
                     <ul class="navbar-right d-flex">
-                        <li><a href="#myModal" data-toggle="modal">Request an Enquiry</a></li>
+                        <li><a href="#myModal" data-toggle="modal">Get a Free Quote</a></li>
                     </ul>
                 </div>
             </div>
@@ -125,7 +125,7 @@
                     <div class="modal-content">
                         <div class="modal-header request-header">
                             <button type="button" class="close btnclose" data-dismiss="modal">&times;</button>
-                            <h4 class="modal-title request-title text-align: center">Request an Enquiry</h4>
+                            <h4 class="modal-title request-title text-align: center">Get a Free Quote</h4>
                         </div>
                         <div class="modal-body form-group row">
                             <div class="mb-3 col-md-6">

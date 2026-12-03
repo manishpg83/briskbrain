@@ -37,7 +37,7 @@
         <h3>Have a project in mind?</h3>
         <p>We can help you realize your vision.</p>
         <a href="#myModal" data-toggle="modal" class="bb-btn bb-btn--light">
-            Request an Enquiry <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            Get a Free Quote <i class="bi bi-arrow-right" aria-hidden="true"></i>
         </a>
     </div>
 </aside>

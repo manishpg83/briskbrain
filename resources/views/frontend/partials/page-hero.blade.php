@@ -47,7 +47,7 @@
         @endif
         <div class="bb-hero__actions bb-pagehero__actions bb-hero__item" style="--d:3">
             <a href="#myModal" data-toggle="modal" class="bb-btn bb-btn--primary">
-                Request an Enquiry <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                Get a Free Quote <i class="bi bi-arrow-right" aria-hidden="true"></i>
             </a>
             <a href="{{ $secondary['url'] }}" class="bb-btn bb-btn--ghost {{ $secondary['class'] ?? '' }}">
                 {{ $secondary['label'] }} <i class="bi bi-arrow-down-right" aria-hidden="true"></i>

@@ -72,7 +72,7 @@
             </p>
             <div class="bb-hero__actions bb-pagehero__actions bb-hero__item" style="--d:3">
                 <a href="#myModal" data-toggle="modal" class="bb-btn bb-btn--primary">
-                    Request an Enquiry <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    Get a Free Quote <i class="bi bi-arrow-right" aria-hidden="true"></i>
                 </a>
                 <a href="{{ url('portfolio') }}" class="bb-btn bb-btn--ghost">
                     Our Portfolio <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
@@ -212,12 +212,12 @@
         <div class="container">
             <div class="bb-cta__panel" data-reveal>
                 <div>
-                    <h2>Have an exciting project in mind?</h2>
-                    <p>We would love to take part in achieving your dream project.</p>
+                    <h2>Have a project in mind? Let's build it together.</h2>
+                    <p>Tell us about your idea and get a free consultation and quote.</p>
                 </div>
                 <div class="bb-cta__actions">
                     <a href="#myModal" data-toggle="modal" class="bb-btn bb-btn--light">
-                        Request an Enquiry <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                        Get a Free Quote <i class="bi bi-arrow-right" aria-hidden="true"></i>
                     </a>
                     <a href="{{ url('contact') }}" class="bb-btn bb-btn--outline-light">Contact Us</a>
                 </div>
