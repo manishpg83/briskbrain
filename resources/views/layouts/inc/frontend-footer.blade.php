@@ -72,7 +72,7 @@
                                     href="{{ url('python-development') }}">Python Development</a></li>
                             <li>
                                 <button id="download-portfolio-btn">
-                                    <a href="https://www.briskbraintech.com/corporate-portfolio.pdf" target="_blank">
+                                    <a href="https://briskbraintech.com/corporate-portfolio-2026.pdf" target="_blank">
                                         Corporate Portfolio <i class="fa fa-file-pdf-o" aria-hidden="true"></i>
                                     </a>
                                 </button>
@@ -116,7 +116,8 @@
 
 <script>
 const downloadPortfolioBtn = document.getElementById('download-portfolio-btn');
-downloadPortfolioBtn.addEventListener('click', function() {
+downloadPortfolioBtn.addEventListener('click', function(e) {
+    if (e.target.closest('a')) return;
     this.querySelector('a').click();
 });
 </script>
