@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
+use App\Rules\Recaptcha;
 use App\Mail\QuoteRequest;
 use App\Models\PageMetadata;
 use Illuminate\Http\Request;
@@ -120,13 +121,24 @@ class HomeController extends Controller
     public function sendEmail(Request $request)
     {
         // Only validated fields are emailed and forwarded; anything else a bot posts is dropped.
-        $formData = $request->validate([
+        $rules = [
             'name' => 'required|string|max:100',
             'email' => 'required|email:rfc|max:150',
             'contact' => 'required|string|max:30|regex:/^[0-9+()\-\s.]+$/',
             'subject' => 'required|string|max:150',
             'message' => 'nullable|string|max:5000',
-        ]) + ['message' => null];
+        ];
+
+        // Google reCAPTCHA is enforced once its keys are set in .env.
+        if (config('services.recaptcha.secret_key')) {
+            $rules['g-recaptcha-response'] = ['required', new Recaptcha];
+        }
+
+        $formData = $request->validate($rules, [
+            'g-recaptcha-response.required' => 'Please confirm that you are not a robot.',
+        ]);
+        unset($formData['g-recaptcha-response']);
+        $formData += ['message' => null];
 
         Mail::to('hello@briskbraintech.com')->send(new ContactFormSubmitted($formData));
         $this->sendMessageApi($formData, 'Contact Form Submission');

@@ -45,25 +45,44 @@
                     <div class="bb-form__grid">
                         <div class="bb-field">
                             <label for="cf-name">Your Name</label>
-                            <input name="name" id="cf-name" type="text" autocomplete="name" placeholder="John Smith" required>
+                            <input name="name" id="cf-name" type="text" autocomplete="name" placeholder="John Smith" value="{{ old('name') }}" required>
                         </div>
                         <div class="bb-field">
                             <label for="cf-email">Email Address</label>
-                            <input name="email" id="cf-email" type="email" autocomplete="email" placeholder="you@company.com" required>
+                            <input name="email" id="cf-email" type="email" autocomplete="email" placeholder="you@company.com" value="{{ old('email') }}" required>
                         </div>
                         <div class="bb-field">
                             <label for="cf-contact">Contact No</label>
-                            <input name="contact" id="cf-contact" type="text" autocomplete="tel" placeholder="+1 555 000 0000" required>
+                            <input name="contact" id="cf-contact" type="text" autocomplete="tel" placeholder="+1 555 000 0000" value="{{ old('contact') }}" required>
                         </div>
                         <div class="bb-field">
                             <label for="cf-subject">Subject</label>
-                            <input name="subject" id="cf-subject" type="text" placeholder="What is it about?" required>
+                            <input name="subject" id="cf-subject" type="text" placeholder="What is it about?" value="{{ old('subject') }}" required>
                         </div>
                         <div class="bb-field bb-field--full">
                             <label for="cf-message">Message</label>
-                            <textarea name="message" id="cf-message" rows="5" placeholder="Your project, timeline and budget"></textarea>
+                            <textarea name="message" id="cf-message" rows="5" placeholder="Your project, timeline and budget">{{ old('message') }}</textarea>
                         </div>
                     </div>
+
+                    @if (config('services.recaptcha.site_key'))
+                        <div class="bb-field bb-field--full bb-captcha">
+                            <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}"></div>
+                            <p class="bb-captcha__error" id="cf-captcha-error" role="alert"
+                               @unless ($errors->has('g-recaptcha-response')) hidden @endunless>
+                                {{ $errors->first('g-recaptcha-response') ?: 'Please confirm that you are not a robot.' }}
+                            </p>
+                        </div>
+                    @endif
+
+                    @if ($errors->any() && ! $errors->has('g-recaptcha-response'))
+                        <ul class="bb-captcha__error" role="alert">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    @endif
+
                     <button type="submit" class="bb-btn bb-btn--primary submit">
                         Submit <i class="bi bi-send" aria-hidden="true"></i>
                     </button>
@@ -149,11 +168,12 @@
         const submitBtn = form.querySelector('.submit');
 
         function checkForm() {
-            const inputs = form.querySelectorAll('input');
+            // Only required fields; the hidden honeypot field must stay empty.
+            const inputs = form.querySelectorAll('input[required]');
             let isFilled = true;
 
             inputs.forEach(input => {
-                if (input.type !== 'submit' && input.value.trim() === '') {
+                if (input.value.trim() === '') {
                     isFilled = false;
                 }
             });
@@ -168,8 +188,29 @@
         checkForm();
 
         form.addEventListener("submit", function(event) {
-            loader.style.display = "block";
+            const captcha = form.querySelector('.g-recaptcha');
+            const captchaError = document.getElementById('cf-captcha-error');
+
+            if (captcha && (typeof grecaptcha === 'undefined' || grecaptcha.getResponse() === '')) {
+                event.preventDefault();
+                if (captchaError) captchaError.hidden = false;
+                return;
+            }
+
+            if (captchaError) captchaError.hidden = true;
+            if (loader) loader.style.display = "block";
         });
     });
 </script>
+
+@if (config('services.recaptcha.site_key'))
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <style>
+        .bb-captcha { margin: 4px 0 20px; }
+        .bb-captcha__error { color: #dc3545; font-size: 14px; margin: 8px 0 16px; padding-left: 0; list-style: none; }
+        @media (max-width: 360px) {
+            .bb-captcha .g-recaptcha { transform: scale(0.88); transform-origin: 0 0; }
+        }
+    </style>
+@endif
 @endsection

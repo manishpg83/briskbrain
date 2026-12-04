@@ -28,6 +28,12 @@ return [
         'to' => env('INSTAMESSAGE_TO'),
     ],
 
+    // Google reCAPTCHA v2 checkbox on the contact form (App\Rules\Recaptcha)
+    'recaptcha' => [
+        'site_key' => env('RECAPTCHA_SITE_KEY'),
+        'secret_key' => env('RECAPTCHA_SECRET_KEY'),
+    ],
+
     'postmark' => [
         'token' => env('POSTMARK_TOKEN'),
     ],
