@@ -187,11 +187,14 @@
         // Check form on page load
         checkForm();
 
-        form.addEventListener("submit", function(event) {
-            const captcha = form.querySelector('.g-recaptcha');
-            const captchaError = document.getElementById('cf-captcha-error');
+        // Shared loader from the header (layouts/inc/frontend-navbar); renders this form's checkbox.
+        if (window.bbRecaptcha) window.bbRecaptcha.load();
 
-            if (captcha && (typeof grecaptcha === 'undefined' || grecaptcha.getResponse() === '')) {
+        form.addEventListener("submit", function(event) {
+            const captchaError = document.getElementById('cf-captcha-error');
+            const captcha = window.bbRecaptcha ? window.bbRecaptcha.response(form) : null;
+
+            if (captcha === '') {
                 event.preventDefault();
                 if (captchaError) captchaError.hidden = false;
                 return;
@@ -204,7 +207,6 @@
 </script>
 
 @if (config('services.recaptcha.site_key'))
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <style>
         .bb-captcha { margin: 4px 0 20px; }
         .bb-captcha__error { color: #dc3545; font-size: 14px; margin: 8px 0 16px; padding-left: 0; list-style: none; }

@@ -118,74 +118,106 @@
                 {{ session('message') }}
             </div>
         @endif
-        <div id="myModal" class="modal fade" role="dialog">
-            <div class="modal-dialog">
-                <form action="{{ route('submit.form') }}" method="POST" enctype="multipart/form-data">
+        @php($quoteOld = $errors->quote->any())
+        <div id="myModal" class="modal fade bb-qform" tabindex="-1" role="dialog" aria-labelledby="bb-qform-title" data-lenis-prevent>
+            <div class="modal-dialog bb-qform__dialog" role="document">
+                <form action="{{ route('submit.form') }}" method="POST" class="modal-content bb-qform__content">
                     @csrf
-                    <div class="modal-content">
-                        <div class="modal-header request-header">
-                            <button type="button" class="close btnclose" data-dismiss="modal">&times;</button>
-                            <h4 class="modal-title request-title text-align: center">Get a Free Quote</h4>
-                        </div>
-                        <div class="modal-body form-group row">
-                            <div class="mb-3 col-md-6">
+                    <div class="bb-qform__head">
+                        <span class="bb-qform__glow" aria-hidden="true"></span>
+                        <button type="button" class="bb-qform__close" data-dismiss="modal" aria-label="Close">
+                            <i class="bi bi-x-lg" aria-hidden="true"></i>
+                        </button>
+                        <p class="bb-qform__eyebrow">Free quote</p>
+                        <h4 class="bb-qform__title" id="bb-qform-title">Let's build something great</h4>
+                        <p class="bb-qform__lead">Tell us about your project and we'll get back to you with a plan and an estimate.</p>
+                    </div>
+
+                    <div class="bb-qform__body">
+                        <div class="bb-qform__grid">
+                            <div class="bb-qform__field">
                                 <label for="name">Your Name</label>
-                                <input name="name" id="name" class="form-control" placeholder="Your Name"
-                                    type="text" required>
+                                <input name="name" id="name" type="text" autocomplete="name" placeholder="John Smith"
+                                    value="{{ $quoteOld ? old('name') : '' }}" required>
                             </div>
-                            <div class="mb-3 col-md-6">
-                                <label for="email">Your Email Address</label>
-                                <input name="email" id="email" placeholder="Email Address"
-                                    class="form-control" type="email" required>
+                            <div class="bb-qform__field">
+                                <label for="email">Email Address</label>
+                                <input name="email" id="email" type="email" autocomplete="email" placeholder="you@company.com"
+                                    value="{{ $quoteOld ? old('email') : '' }}" required>
                             </div>
-                            <div class="mb-3 col-md-6">
+                            <div class="bb-qform__field">
+                                <label for="number">Contact Number</label>
+                                <input name="number" id="number" type="text" autocomplete="tel" placeholder="+1 555 000 0000"
+                                    value="{{ $quoteOld ? old('number') : '' }}" required>
+                            </div>
+                            <div class="bb-qform__field">
+                                <label for="country">Country</label>
+                                <input name="country" id="country" type="text" autocomplete="country-name" placeholder="United States"
+                                    value="{{ $quoteOld ? old('country') : '' }}" required>
+                            </div>
+                            <div class="bb-qform__field">
+                                <label for="company">Company Name</label>
+                                <input name="company" id="company" type="text" autocomplete="organization" placeholder="Acme Inc."
+                                    value="{{ $quoteOld ? old('company') : '' }}" required>
+                            </div>
+                            <div class="bb-qform__field">
                                 <label for="designation">Your Designation</label>
-                                <input name="designation" id="designation" class="form-control"
-                                    placeholder="Your Designation" type="text" required>
+                                <input name="designation" id="designation" type="text" autocomplete="organization-title" placeholder="Founder, CTO, Manager…"
+                                    value="{{ $quoteOld ? old('designation') : '' }}" required>
                             </div>
-                            <div class="mb-3 col-md-6">
-                                <label for="number">Your Contact Number</label>
-                                <input name="number" id="number" class="form-control"
-                                    placeholder="Your Contact Number" type="text" required>
-                            </div>
-                            <div class="mb-3 col-md-6">
-                                <label for="country">Your Country</label>
-                                <input name="country" id="country" class="form-control" placeholder="Your Country"
-                                    type="text" required>
-                            </div>
-                            <div class="mb-3 col-md-6">
-                                <label for="company">Your Company Name</label>
-                                <input name="company" id="company" class="form-control"
-                                    placeholder="Your Company Name" type="text" required>
-                            </div>
-                            <div class="mb-3 col-12">
+                            <div class="bb-qform__field bb-qform__field--full">
                                 <label for="requirement">Requirement Type</label>
-                                <input name="requirement" id="requirement" placeholder="Requirement Type"
-                                    class="form-control" type="text" required>
+                                <input name="requirement" id="requirement" type="text" list="bb-qform-requirements"
+                                    placeholder="Website, web app, mobile app, e-commerce…"
+                                    value="{{ $quoteOld ? old('requirement') : '' }}" required>
+                                <datalist id="bb-qform-requirements">
+                                    <option value="Website Development">
+                                    <option value="Web Application">
+                                    <option value="Mobile App">
+                                    <option value="E-commerce Store">
+                                    <option value="Laravel Development">
+                                    <option value="WordPress Development">
+                                    <option value="Python Development">
+                                    <option value="Maintenance &amp; Support">
+                                </datalist>
                             </div>
-                            <div class="col-12">
-                                <label for="description">Your Detail Requirements</label>
-                                <textarea name="description" id="description" placeholder="Your Message" class="form-control"></textarea>
+                            <div class="bb-qform__field bb-qform__field--full">
+                                <label for="description">Project Details</label>
+                                <textarea name="description" id="description" rows="4"
+                                    placeholder="What do you need, your timeline and budget" required>{{ $quoteOld ? old('description') : '' }}</textarea>
                             </div>
-                            <div style="display: none;">
-                                <input type="text" name="honeypot" id="honeypot" value="">
-                            </div>
-                            <div class="form-group" style="display: none;">
-                                <label for="faxonly">Fax Only
-                                    <input type="checkbox" name="faxonly" id="faxonly" />
-                                </label>
-                            </div>
-                            <input type="hidden" id="foo" name="foo" value="1">
-                            <input type="hidden" id="timestamp" name="timestamp" value="{{ time() }}">
-                            <input type="hidden" name="recaptcha" id="recaptcha">
-                            {{-- <div class="g-recaptcha" data-sitekey="{{config('services.recaptcha.sitekey')}}">
-                            </div> --}}
-                            {{-- <div class="g-recaptcha" data-sitekey="6Le-mhUpAAAAAFH6LsrK5EhxJt5PxtPnsUCvgX5t"></div>
-                            --}}
                         </div>
-                        <div class="modal-footer request-footer">
-                            <button type="submit" id="submitBtn" class="btn btn-save">Submit</button>
+
+                        {{-- Spam traps, checked in HomeController::submitForm --}}
+                        <div style="display: none;" aria-hidden="true">
+                            <input type="text" name="honeypot" id="honeypot" value="" tabindex="-1" autocomplete="off">
+                            <input type="checkbox" name="faxonly" id="faxonly" tabindex="-1">
                         </div>
+                        <input type="hidden" id="foo" name="foo" value="1">
+                        <input type="hidden" id="timestamp" name="timestamp" value="{{ time() }}">
+
+                        @if (config('services.recaptcha.site_key'))
+                            <div class="bb-qform__captcha">
+                                <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}"></div>
+                                <p class="bb-qform__error" id="quote-captcha-error" role="alert" hidden>
+                                    Please confirm that you are not a robot.
+                                </p>
+                            </div>
+                        @endif
+                        @if ($quoteOld)
+                            <ul class="bb-qform__error" role="alert">
+                                @foreach ($errors->quote->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        @endif
+                    </div>
+
+                    <div class="bb-qform__foot">
+                        <p class="bb-qform__note"><i class="bi bi-shield-lock" aria-hidden="true"></i> Your details stay private with us.</p>
+                        <button type="submit" id="submitBtn" class="bb-qform__submit">
+                            Get my quote <i class="bi bi-send" aria-hidden="true"></i>
+                        </button>
                     </div>
                 </form>
             </div>
@@ -194,6 +226,46 @@
 
 
     </header>
+    @if (config('services.recaptcha.site_key'))
+        <script>
+            // Shared Google reCAPTCHA v2 loader for every form on the page (quote popup, contact form).
+            // The API script is fetched once, on demand, and each .g-recaptcha box gets its own widget.
+            window.bbRecaptcha = (function() {
+                let requested = false;
+
+                function renderAll() {
+                    document.querySelectorAll('.g-recaptcha').forEach(function(el) {
+                        if (el.dataset.widgetId === undefined) {
+                            el.dataset.widgetId = grecaptcha.render(el, { sitekey: el.dataset.sitekey });
+                        }
+                    });
+                }
+                window.bbRecaptchaOnload = renderAll;
+
+                return {
+                    load: function() {
+                        if (requested) {
+                            if (window.grecaptcha && grecaptcha.render) renderAll();
+                            return;
+                        }
+                        requested = true;
+                        const script = document.createElement('script');
+                        script.src = 'https://www.google.com/recaptcha/api.js?onload=bbRecaptchaOnload&render=explicit';
+                        script.async = true;
+                        script.defer = true;
+                        document.head.appendChild(script);
+                    },
+                    // null: the container has no captcha; '': box not ticked yet; otherwise the token.
+                    response: function(container) {
+                        const el = container.querySelector('.g-recaptcha');
+                        if (!el) return null;
+                        if (!window.grecaptcha || el.dataset.widgetId === undefined) return '';
+                        return grecaptcha.getResponse(Number(el.dataset.widgetId));
+                    }
+                };
+            })();
+        </script>
+    @endif
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             document.getElementById("foo").value = "2";
@@ -201,11 +273,38 @@
     </script>
     <script>
         document.addEventListener("DOMContentLoaded", function() {
+            const quoteModal = document.getElementById("myModal");
+
+            // Load Google reCAPTCHA only when the quote popup is about to be used.
+            document.addEventListener("click", function(event) {
+                if (event.target.closest('a[href="#myModal"], [data-target="#myModal"]') && window.bbRecaptcha) {
+                    window.bbRecaptcha.load();
+                }
+            });
+            quoteModal.addEventListener("focusin", function() {
+                if (window.bbRecaptcha) window.bbRecaptcha.load();
+            });
+
+            @if ($errors->quote->any())
+                // Server rejected the quote form: reopen the popup so the visitor sees why.
+                if (window.bbRecaptcha) window.bbRecaptcha.load();
+                if (window.jQuery) jQuery(quoteModal).modal("show");
+            @endif
+
             document.getElementById("submitBtn").addEventListener("click", function(event) {
                 if (!validateForm()) {
                     event.preventDefault();
                     return;
                 }
+
+                const captchaError = document.getElementById("quote-captcha-error");
+                const captcha = window.bbRecaptcha ? window.bbRecaptcha.response(quoteModal) : null;
+                if (captcha === '') {
+                    event.preventDefault();
+                    if (captchaError) captchaError.hidden = false;
+                    return;
+                }
+                if (captchaError) captchaError.hidden = true;
 
                 document.getElementById("loader1").style.display = "block";
             });

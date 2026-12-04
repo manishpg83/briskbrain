@@ -66,7 +66,7 @@ class HomeController extends Controller
 
     public function submitForm(Request $request)
     {
-        $validatedData = $request->validate([
+        $rules = [
             'name' => 'required|string',
             'email' => 'required|email',
             'designation' => 'required|string',
@@ -75,7 +75,18 @@ class HomeController extends Controller
             'company' => 'required|string',
             'requirement' => 'required|string',
             'description' => 'required|string',
+        ];
+
+        // Google reCAPTCHA is enforced once its keys are set in .env.
+        if (config('services.recaptcha.secret_key')) {
+            $rules['g-recaptcha-response'] = ['required', new Recaptcha];
+        }
+
+        // Errors go to the "quote" bag so they reopen the quote popup, not the contact page form.
+        $validatedData = $request->validateWithBag('quote', $rules, [
+            'g-recaptcha-response.required' => 'Please confirm that you are not a robot.',
         ]);
+        unset($validatedData['g-recaptcha-response']);
         $submissionTime = time();
         $formTime = $request->input('timestamp');
         if (($submissionTime - $formTime) < 35) {
